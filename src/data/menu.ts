@@ -11,6 +11,7 @@ export type Product = {
   image: string;
   alt: string;
   frame?: "hero";
+  bestSeller?: boolean;
 };
 
 export type CategoryId =
@@ -97,6 +98,7 @@ export const categories: Category[] = [
       {
         id: "solo",
         name: "Solo",
+        bestSeller: true,
         description:
           "Pesto alla genovese, mozzarella fior di latte, tomate cerise confite, stracciatella di burrata, parmigiano reggiano, amandes effilées",
         price: 125,

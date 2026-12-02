@@ -303,6 +303,11 @@ export function Carousel({ category }: CarouselProps) {
           }`}
         >
           {product.name}
+          {product.bestSeller ? (
+            <span className="ms-3 inline-block translate-y-[-0.15em] rounded-full border border-white/30 px-[0.7em] py-[0.35em] align-middle text-[0.2em] font-sans font-normal tracking-[0.16em] text-white/80 uppercase">
+              {t.bestSeller}
+            </span>
+          ) : null}
           {product.spicy ? (
             <>
               <span className="sr-only">, {t.spicy}</span>

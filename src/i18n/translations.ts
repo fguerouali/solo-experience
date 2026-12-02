@@ -23,6 +23,7 @@ export type Copy = {
   prev: string;
   next: string;
   spicy: string;
+  bestSeller: string;
   currency: string;
   addressLabel: string;
   phoneLabel: string;
@@ -54,6 +55,7 @@ export const copy: Record<Lang, Copy> = {
     prev: "Produit précédent",
     next: "Produit suivant",
     spicy: "piquant",
+    bestSeller: "Best-seller",
     currency: "MAD",
     addressLabel: "Adresse",
     phoneLabel: "Téléphone",
@@ -86,6 +88,7 @@ export const copy: Record<Lang, Copy> = {
     prev: "Previous item",
     next: "Next item",
     spicy: "spicy",
+    bestSeller: "Best seller",
     currency: "MAD",
     addressLabel: "Address",
     phoneLabel: "Phone",
@@ -118,6 +121,7 @@ export const copy: Record<Lang, Copy> = {
     prev: "Producto anterior",
     next: "Producto siguiente",
     spicy: "picante",
+    bestSeller: "La más vendida",
     currency: "MAD",
     addressLabel: "Dirección",
     phoneLabel: "Teléfono",
@@ -150,6 +154,7 @@ export const copy: Record<Lang, Copy> = {
     prev: "Prodotto precedente",
     next: "Prodotto successivo",
     spicy: "piccante",
+    bestSeller: "La più venduta",
     currency: "MAD",
     addressLabel: "Indirizzo",
     phoneLabel: "Telefono",
@@ -182,6 +187,7 @@ export const copy: Record<Lang, Copy> = {
     prev: "الصنف السابق",
     next: "الصنف التالي",
     spicy: "حار",
+    bestSeller: "الأكثر مبيعاً",
     currency: "MAD",
     addressLabel: "العنوان",
     phoneLabel: "الهاتف",
