@@ -1,0 +1,189 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Outfit", "Avenir Next", "Segoe UI", sans-serif;
+  --font-display: "Syne", "Avenir Next", "Segoe UI", sans-serif;
+  --color-solo: #0a0a0a;
+  --color-ink: #f5f3ef;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  background: #0a0a0a;
+  color: #f5f3ef;
+  overflow: hidden;
+}
+
+body {
+  margin: 0;
+  overflow: hidden;
+  font-family: var(--font-sans);
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+img {
+  -webkit-user-drag: none;
+  user-select: none;
+}
+
+::selection {
+  background: #f5f3ef;
+  color: #0a0a0a;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.focus-ring:focus-visible {
+  outline: 1px solid rgba(245, 243, 239, 0.85);
+  outline-offset: 4px;
+}
+
+@media (max-width: 899px) {
+  header nav {
+    -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 32px), transparent);
+    mask-image: linear-gradient(90deg, #000 calc(100% - 32px), transparent);
+  }
+
+  html[dir="rtl"] header nav {
+    -webkit-mask-image: linear-gradient(270deg, #000 calc(100% - 32px), transparent);
+    mask-image: linear-gradient(270deg, #000 calc(100% - 32px), transparent);
+  }
+}
+
+html[lang="ar"] body {
+  font-family: "Noto Sans Arabic", "Outfit", sans-serif;
+}
+
+html[lang="ar"] .font-display {
+  font-family: "Noto Sans Arabic", "Syne", sans-serif;
+}
+
+.layout {
+  display: grid;
+  height: 100%;
+  min-height: 0;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  grid-template-areas:
+    "name"
+    "stage"
+    "meta";
+}
+
+.name-block {
+  grid-area: name;
+}
+
+.meta-block {
+  grid-area: meta;
+  max-height: 34vh;
+  overflow-y: auto;
+}
+
+.stage {
+  grid-area: stage;
+  perspective: 1400px;
+  touch-action: none;
+}
+
+.slide {
+  position: absolute;
+  left: 50%;
+  top: 46%;
+  opacity: 0;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.slide img {
+  max-height: min(42vh, 440px);
+  max-width: min(84vw, 520px);
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+.slide img.pizza-mask,
+.slide img.folded-mask {
+  -webkit-mask-image: radial-gradient(circle closest-side, #000 80%, transparent 90%);
+  mask-image: radial-gradient(circle closest-side, #000 80%, transparent 90%);
+}
+
+.slide img.folded-mask,
+.slide img.hero-mask {
+  width: min(72vw, 460px);
+  height: min(72vw, 460px);
+  max-width: none;
+  max-height: none;
+  object-fit: cover;
+  object-position: center;
+  -webkit-mask-image: radial-gradient(circle closest-side, #000 86%, transparent 96%);
+  mask-image: radial-gradient(circle closest-side, #000 86%, transparent 96%);
+}
+
+.slide img.hero-mask {
+  width: min(84vw, 520px);
+  height: min(84vw, 520px);
+  -webkit-mask-image: radial-gradient(circle closest-side, #000 90%, transparent 100%);
+  mask-image: radial-gradient(circle closest-side, #000 90%, transparent 100%);
+}
+
+@media (min-width: 900px) {
+  .layout {
+    grid-template-columns: minmax(320px, 42%) 1fr;
+    grid-template-rows: 1fr auto auto 1fr;
+    grid-template-areas:
+      ". stage"
+      "name stage"
+      "meta stage"
+      ". stage";
+  }
+
+  .name-block {
+    align-self: end;
+  }
+
+  .meta-block {
+    align-self: start;
+    max-height: 42vh;
+  }
+
+  .slide {
+    top: 50%;
+  }
+
+  .slide img {
+    max-height: min(70vh, 700px);
+    max-width: min(46vw, 680px);
+  }
+
+  .slide img.folded-mask {
+    width: min(40vw, 620px);
+    height: min(40vw, 620px);
+  }
+
+  .slide img.hero-mask {
+    width: min(42vw, 640px);
+    height: min(42vw, 640px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .slide {
+    will-change: auto;
+  }
+}
