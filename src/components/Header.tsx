@@ -48,7 +48,7 @@ export function Header({ category, onChange }: HeaderProps) {
       <a
         href="#pizze"
         aria-label="Solo Pizzeria Napoletana"
-        className="focus-ring absolute top-1/2 start-4 z-10 block h-11 w-[4.75rem] -translate-y-1/2 overflow-hidden md:start-8"
+        className="focus-ring absolute top-1/2 start-4 z-10 block aspect-[647/401] w-[5.7rem] -translate-y-1/2 overflow-hidden md:start-8 md:w-[6.6rem]"
         onClick={(event) => {
           event.preventDefault();
           onChange("pizze");
@@ -57,12 +57,12 @@ export function Header({ category, onChange }: HeaderProps) {
         <img
           src="/logo_blanc.png"
           alt=""
-          className="pointer-events-none absolute h-[124px] w-[124px] max-w-none -top-[36px] -left-6 invert"
+          className="pointer-events-none absolute h-auto w-[158.27%] max-w-none -top-[71.57%] -left-[28.9%] invert"
         />
       </a>
       <nav
         aria-label={t.navLabel}
-        className="no-scrollbar flex h-full items-center overflow-x-auto ps-[6.5rem] pe-16 md:ps-44 md:pe-24 lg:justify-center lg:px-28"
+        className="no-scrollbar flex h-full items-center overflow-x-auto ps-[7.5rem] pe-16 md:ps-44 md:pe-24 lg:justify-center lg:px-28"
       >
         <ul className="flex min-w-max items-center gap-5 md:gap-7">
           {navItems.map((item) => {
