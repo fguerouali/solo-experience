@@ -52,7 +52,7 @@ export const categories: Category[] = [
         id: "puttanesca",
         name: "Puttanesca",
         description:
-          "Sauce tomate San Marzano mijotée aux olives et aux câpres, filet d'anchois, tomate cerise, origan, zeste de citron",
+          "Sauce tomate San Marzano, filets d'anchois, olives taggiasche, tomates cerise, câpres, ail, origan, zeste de citron",
         price: 95,
         image: img("puttanesca"),
         alt: "Pizza Puttanesca",

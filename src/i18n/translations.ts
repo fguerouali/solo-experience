@@ -225,7 +225,7 @@ const en: Record<string, ProductText> = {
   },
   puttanesca: {
     description:
-      "San Marzano tomato sauce simmered with olives and capers, anchovy fillet, cherry tomato, oregano, lemon zest",
+      "San Marzano tomato sauce, anchovy fillets, taggiasche olives, cherry tomatoes, capers, garlic, oregano, lemon zest",
   },
   diavola: {
     description: "San Marzano tomato sauce, mozzarella fior di latte, spicy Amsellem ® beef salami, Pecorino Romano",
@@ -318,7 +318,7 @@ const es: Record<string, ProductText> = {
   },
   puttanesca: {
     description:
-      "Salsa de tomate San Marzano cocinada con aceitunas y alcaparras, filete de anchoa, tomate cherry, orégano, ralladura de limón",
+      "Salsa de tomate San Marzano, filetes de anchoa, aceitunas taggiasche, tomates cherry, alcaparras, ajo, orégano, ralladura de limón",
   },
   diavola: {
     description: "Salsa de tomate San Marzano, mozzarella fior di latte, salami de ternera picante Amsellem ®, Pecorino Romano",
@@ -411,7 +411,7 @@ const it: Record<string, ProductText> = {
   },
   puttanesca: {
     description:
-      "Salsa di pomodoro San Marzano cotta con olive e capperi, filetto di acciuga, pomodoro ciliegino, origano, scorza di limone",
+      "Salsa di pomodoro San Marzano, filetti di acciuga, olive taggiasche, pomodorini, capperi, aglio, origano, scorza di limone",
   },
   diavola: {
     description: "Salsa di pomodoro San Marzano, mozzarella fior di latte, salame di manzo piccante Amsellem ®, Pecorino Romano",
@@ -503,7 +503,7 @@ const ar: Record<string, ProductText> = {
     description: "صلصة طماطم سان مارزانو، موتساريلا فيور دي لاتيه، بارميزان ريجيانو، ريحان، زيت زيتون",
   },
   puttanesca: {
-    description: "صلصة طماطم سان مارزانو مطهوة بالزيتون والقبار، فيليه أنشوجة، طماطم كرزية، أوريغانو، بشر الليمون",
+    description: "صلصة طماطم سان مارزانو، فيليه أنشوجة، زيتون تادجاسكي، طماطم كرزية، قبار، ثوم، أوريغانو، بشر الليمون",
   },
   diavola: {
     description: "صلصة طماطم سان مارزانو، موتساريلا فيور دي لاتيه، سلامي بقر حار أمسيلام ®، بيكورينو رومانو",
