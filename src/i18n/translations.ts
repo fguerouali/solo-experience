@@ -212,7 +212,7 @@ const en: Record<string, ProductText> = {
     name: "Al Tonno & caramelised onions",
     alt: "Al Tonno pizza with caramelised onions",
     description:
-      "San Marzano tomato base, mozzarella fior di latte, TAM ® tuna (one portion opened for each pizza), caramelised onions, capers and oregano",
+      "San Marzano tomato base, mozzarella fior di latte, TAM ® tuna, caramelised onions, capers, oregano",
   },
   margherita: {
     description: "San Marzano tomato sauce, mozzarella fior di latte, Parmigiano Reggiano, basil, olive oil",
@@ -259,23 +259,22 @@ const en: Record<string, ProductText> = {
   "pan-bresaola": {
     alt: "Bresaola panuozzo",
     description:
-      "Neapolitan panuozzo with gently aged bresaola, creamy stracciatella di burrata, fresh rocket, confit cherry tomatoes, parmesan and a touch of lemon",
+      "Aged bresaola, stracciatella di burrata, fresh rocket, confit cherry tomatoes, parmesan, lemon",
   },
   "dolce-parma": {
     alt: "Dolce Parma panuozzo",
-    description:
-      "Neapolitan panuozzo with tender beef ham, creamy stracciatella, gorgonzola, candied figs and fresh rocket",
+    description: "Beef ham, stracciatella, gorgonzola, candied figs, fresh rocket",
   },
   tricolore: {
     name: "Tricolore Veg",
     alt: "Vegetarian tricolore panuozzo",
     description:
-      "Neapolitan panuozzo with pesto alla genovese, grilled vegetables (peppers, aubergine and courgette), confit tomatoes, creamy stracciatella, parmesan shavings, pistachio pieces, fresh rocket, extra virgin olive oil and a drizzle of balsamic",
+      "Pesto alla genovese, peppers, aubergine, courgette, confit tomatoes, stracciatella, parmesan, pistachios, rocket, olive oil, balsamic",
   },
   "pan-tonno": {
     alt: "Tuna panuozzo",
     description:
-      "Neapolitan panuozzo with whole tuna, creamy ricotta, confit cherry tomatoes, fresh rocket, capers, lemon zest and confit onions",
+      "Whole tuna, ricotta, confit cherry tomatoes, fresh rocket, capers, lemon zest, confit onions",
   },
   piccolini: {
     description: "Cherry tomatoes, stracciatella di burrata, pesto alla genovese, Parmigiano Reggiano, olive oil",
@@ -291,8 +290,7 @@ const en: Record<string, ProductText> = {
   "dolce-chocolat": {
     credit: "by Patchi®",
     alt: "Dolce Chocolat by Patchi",
-    description:
-      "Signature dessert pizza with Patchi chocolate, finished to your choice: almond, pistachio, hazelnut or mixed. On a soft, lightly crisp Neapolitan base.",
+    description: "Patchi chocolate, almond, pistachio, hazelnut, mixed",
   },
   gelato: { description: "Real pistachio, no added flavouring.", alt: "Pistachio gelato" },
   affogato: {
@@ -307,7 +305,7 @@ const es: Record<string, ProductText> = {
     name: "Al Tonno y cebollas caramelizadas",
     alt: "Pizza Al Tonno y cebollas caramelizadas",
     description:
-      "Base de tomate San Marzano, mozzarella fior di latte, atún TAM ® (una ración abierta para cada pizza), cebollas caramelizadas, alcaparras y orégano",
+      "Base de tomate San Marzano, mozzarella fior di latte, atún TAM ®, cebollas caramelizadas, alcaparras, orégano",
   },
   margherita: {
     description: "Salsa de tomate San Marzano, mozzarella fior di latte, Parmigiano Reggiano, albahaca, aceite de oliva",
@@ -354,23 +352,22 @@ const es: Record<string, ProductText> = {
   "pan-bresaola": {
     alt: "Panuozzo de bresaola",
     description:
-      "Panuozzo napolitano con bresaola delicadamente madurada, stracciatella di burrata cremosa, rúcula fresca, tomates cherry confitados, parmesano y un toque de limón",
+      "Bresaola madurada, stracciatella di burrata, rúcula fresca, tomates cherry confitados, parmesano, limón",
   },
   "dolce-parma": {
     alt: "Panuozzo Dolce Parma",
-    description:
-      "Panuozzo napolitano con jamón de ternera tierno, stracciatella cremosa, gorgonzola, higos confitados y rúcula fresca",
+    description: "Jamón de ternera, stracciatella, gorgonzola, higos confitados, rúcula fresca",
   },
   tricolore: {
     name: "Tricolore vegetal",
     alt: "Panuozzo tricolore vegetal",
     description:
-      "Panuozzo napolitano con pesto alla genovese, verduras a la parrilla (pimientos, berenjena y calabacín), tomates confitados, stracciatella cremosa, lascas de parmesano, pistachos, rúcula fresca, aceite de oliva virgen extra y un hilo de balsámico",
+      "Pesto alla genovese, pimientos, berenjena, calabacín, tomates confitados, stracciatella, parmesano, pistachos, rúcula, aceite de oliva, balsámico",
   },
   "pan-tonno": {
     alt: "Panuozzo de atún",
     description:
-      "Panuozzo napolitano con atún entero, ricotta cremosa, tomates cherry confitados, rúcula fresca, alcaparras, ralladura de limón y cebollas confitadas",
+      "Atún entero, ricotta, tomates cherry confitados, rúcula, alcaparras, ralladura de limón, cebollas confitadas",
   },
   piccolini: {
     description: "Tomate cherry, stracciatella di burrata, pesto alla genovese, Parmigiano Reggiano, aceite de oliva",
@@ -386,8 +383,7 @@ const es: Record<string, ProductText> = {
   "dolce-chocolat": {
     credit: "de Patchi®",
     alt: "Dolce Chocolat de Patchi",
-    description:
-      "Pizza de postre insignia con chocolate Patchi, cubierta a tu elección: almendra, pistacho, avellana o mezcla. Sobre una base napolitana esponjosa y ligeramente crujiente.",
+    description: "Chocolate Patchi, almendra, pistacho, avellana, mezcla",
   },
   gelato: { description: "Pistacho auténtico, sin aroma añadido.", alt: "Helado de pistacho" },
   affogato: {
@@ -402,7 +398,7 @@ const it: Record<string, ProductText> = {
     name: "Al Tonno e cipolle caramellate",
     alt: "Pizza al tonno e cipolle caramellate",
     description:
-      "Base di pomodoro San Marzano, mozzarella fior di latte, tonno TAM ® (una porzione aperta per ogni pizza), cipolle caramellate, capperi e origano",
+      "Base di pomodoro San Marzano, mozzarella fior di latte, tonno TAM ®, cipolle caramellate, capperi, origano",
   },
   margherita: {
     description: "Salsa di pomodoro San Marzano, mozzarella fior di latte, Parmigiano Reggiano, basilico, olio d'oliva",
@@ -449,23 +445,22 @@ const it: Record<string, ProductText> = {
   "pan-bresaola": {
     alt: "Panuozzo alla bresaola",
     description:
-      "Panuozzo napoletano con bresaola delicatamente stagionata, stracciatella di burrata cremosa, rucola fresca, pomodorini confit, parmigiano e un tocco di limone",
+      "Bresaola stagionata, stracciatella di burrata, rucola fresca, pomodorini confit, parmigiano, limone",
   },
   "dolce-parma": {
     alt: "Panuozzo Dolce Parma",
-    description:
-      "Panuozzo napoletano con prosciutto di manzo fondente, stracciatella cremosa, gorgonzola, fichi canditi e rucola fresca",
+    description: "Prosciutto di manzo, stracciatella, gorgonzola, fichi canditi, rucola fresca",
   },
   tricolore: {
     name: "Tricolore vegetale",
     alt: "Panuozzo tricolore vegetale",
     description:
-      "Panuozzo napoletano con pesto alla genovese, verdure grigliate (peperoni, melanzane e zucchine), pomodori confit, stracciatella cremosa, scaglie di parmigiano, granella di pistacchi, rucola fresca, olio extravergine di oliva e un filo di balsamico",
+      "Pesto alla genovese, peperoni, melanzane, zucchine, pomodori confit, stracciatella, parmigiano, pistacchi, rucola, olio d'oliva, balsamico",
   },
   "pan-tonno": {
     alt: "Panuozzo al tonno",
     description:
-      "Panuozzo napoletano con tonno intero, ricotta cremosa, pomodorini confit, rucola fresca, capperi, scorza di limone e cipolle confit",
+      "Tonno intero, ricotta, pomodorini confit, rucola, capperi, scorza di limone, cipolle confit",
   },
   piccolini: {
     description: "Pomodorini, stracciatella di burrata, pesto alla genovese, Parmigiano Reggiano, olio d'oliva",
@@ -481,8 +476,7 @@ const it: Record<string, ProductText> = {
   "dolce-chocolat": {
     credit: "di Patchi®",
     alt: "Dolce Chocolat di Patchi",
-    description:
-      "Pizza dessert signature al cioccolato Patchi, nappata a scelta: mandorla, pistacchio, nocciola o mista. Su una base napoletana morbida e leggermente croccante.",
+    description: "Cioccolato Patchi, mandorla, pistacchio, nocciola, misto",
   },
   gelato: { description: "Pistacchio vero, nessun aroma aggiunto.", alt: "Gelato al pistacchio" },
   affogato: {
@@ -497,7 +491,7 @@ const ar: Record<string, ProductText> = {
     name: "آل تونو والبصل المكرمل",
     alt: "بيتزا آل تونو والبصل المكرمل",
     description:
-      "قاعدة طماطم سان مارزانو، موتساريلا فيور دي لاتيه، تونة TAM ® (حصة تُفتح لكل بيتزا)، بصل مكرمل، قبار وأوريغانو",
+      "قاعدة طماطم سان مارزانو، موتساريلا فيور دي لاتيه، تونة TAM ®، بصل مكرمل، قبار، أوريغانو",
   },
   margherita: {
     description: "صلصة طماطم سان مارزانو، موتساريلا فيور دي لاتيه، بارميزان ريجيانو، ريحان، زيت زيتون",
@@ -538,22 +532,21 @@ const ar: Record<string, ProductText> = {
   },
   "pan-bresaola": {
     alt: "بانوتزو بالبريساولا",
-    description:
-      "بانوتزو نابوليتاني بحشوة بريساولا معتّقة، ستراتشاتيلا دي بوراتا كريمية، جرجير طازج، طماطم كرزية كونفي، بارميزان ولمسة ليمون",
+    description: "بريساولا معتّقة، ستراتشاتيلا دي بوراتا، جرجير طازج، طماطم كرزية كونفي، بارميزان، ليمون",
   },
   "dolce-parma": {
     alt: "بانوتزو دولتشي بارما",
-    description: "بانوتزو نابوليتاني بحشوة لحم بقر طري، ستراتشاتيلا كريمية، غورغونزولا، تين محلى وجرجير طازج",
+    description: "لحم بقر، ستراتشاتيلا، غورغونزولا، تين محلى، جرجير طازج",
   },
   tricolore: {
     name: "تريكولوري نباتي",
     alt: "بانوتزو تريكولوري نباتي",
     description:
-      "بانوتزو نابوليتاني ببيستو ألا جينوفيزي، خضر مشوية (فلفل، باذنجان وكوسة)، طماطم كونفي، ستراتشاتيلا كريمية، رقائق بارميزان، فستق، جرجير طازج، زيت زيتون بكر ورشة بلسميك",
+      "بيستو ألا جينوفيزي، فلفل، باذنجان، كوسة، طماطم كونفي، ستراتشاتيلا، بارميزان، فستق، جرجير، زيت زيتون، بلسميك",
   },
   "pan-tonno": {
     alt: "بانوتزو بالتونة",
-    description: "بانوتزو نابوليتاني بتونة كاملة، ريكوتا كريمية، طماطم كرزية كونفي، جرجير طازج، قبار، بشر الليمون وبصل كونفي",
+    description: "تونة كاملة، ريكوتا، طماطم كرزية كونفي، جرجير، قبار، بشر الليمون، بصل كونفي",
   },
   piccolini: {
     description: "طماطم كرزية، ستراتشاتيلا دي بوراتا، بيستو ألا جينوفيزي، بارميزان ريجيانو، زيت زيتون",
@@ -569,8 +562,7 @@ const ar: Record<string, ProductText> = {
   "dolce-chocolat": {
     credit: "من باتشي®",
     alt: "دولتشي شوكولا من باتشي",
-    description:
-      "بيتزا حلوى مميزة بشوكولا باتشي، تُغطى حسب اختيارك: لوز، فستق، بندق أو مزيج. على قاعدة نابوليتانية طرية ومقرمشة قليلاً.",
+    description: "شوكولا باتشي، لوز، فستق، بندق، مزيج",
   },
   gelato: { description: "فستق حقيقي، دون أي نكهة مضافة.", alt: "جيلاتو بالفستق" },
   affogato: {

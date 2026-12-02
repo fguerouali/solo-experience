@@ -60,7 +60,7 @@ export const categories: Category[] = [
         id: "al-tonno",
         name: "Al Tonno & oignons caramélisés",
         description:
-          "Base tomate San Marzano, mozzarella fior di latte, thon TAM ® (une dose unitaire ouverte pour chaque pizza), oignons caramélisés, câpres et origan",
+          "Base tomate San Marzano, mozzarella fior di latte, thon TAM ®, oignons caramélisés, câpres, origan",
         price: 100,
         image: img("al-tonno"),
         alt: "Pizza Al Tonno et oignons caramélisés",
@@ -152,7 +152,7 @@ export const categories: Category[] = [
         id: "pan-bresaola",
         name: "Bresaola",
         description:
-          "Panuozzo napolitain garni de bresaola délicatement affinée, stracciatella di burrata crémeuse, roquette fraîche, tomates cerises confites, parmesan et une touche de citron",
+          "Bresaola affinée, stracciatella di burrata, roquette fraîche, tomates cerises confites, parmesan, citron",
         price: 115,
         image: `${img("pan-bresaola")}?v=2`,
         alt: "Panuozzo Bresaola",
@@ -161,7 +161,7 @@ export const categories: Category[] = [
         id: "dolce-parma",
         name: "Dolce Parma",
         description:
-          "Panuozzo napolitain garni de jambon de bœuf fondant, stracciatella crémeuse, gorgonzola, figues confites et roquette fraîche",
+          "Jambon de bœuf, stracciatella, gorgonzola, figues confites, roquette fraîche",
         price: 109,
         image: `${img("dolce-parma")}?v=2`,
         alt: "Panuozzo Dolce Parma",
@@ -170,7 +170,7 @@ export const categories: Category[] = [
         id: "tricolore",
         name: "Tricolore Vege",
         description:
-          "Panuozzo napolitain garni de pesto alla genovese, légumes grillés (poivrons, aubergines et courgettes), tomates confites, stracciatella crémeuse, copeaux de parmesan, éclats de pistaches, roquette fraîche, huile d'olive extra vierge et un filet de sauce balsamique",
+          "Pesto alla genovese, poivrons, aubergines, courgettes, tomates confites, stracciatella, parmesan, pistaches, roquette, huile d'olive, balsamique",
         price: 95,
         image: `${img("tricolore")}?v=2`,
         alt: "Panuozzo Tricolore Vege",
@@ -179,7 +179,7 @@ export const categories: Category[] = [
         id: "pan-tonno",
         name: "Tonno",
         description:
-          "Panuozzo napolitain garni de thon entier, ricotta crémeuse, tomates cerises confites, roquette fraîche, câpres, zeste de citron et oignons confits",
+          "Thon entier, ricotta, tomates cerises confites, roquette, câpres, zeste de citron, oignons confits",
         price: 89,
         image: `${img("pan-tonno")}?v=2`,
         alt: "Panuozzo Tonno",
@@ -230,8 +230,7 @@ export const categories: Category[] = [
         id: "dolce-chocolat",
         name: "Dolce Chocolat",
         credit: "par Patchi®",
-        description:
-          "Pizza dessert signature au chocolat Patchi, nappée selon votre choix : amande, pistache, noisette ou mixte. Sur une base napolitaine moelleuse et légèrement croustillante.",
+        description: "Chocolat Patchi, amande, pistache, noisette, mixte",
         price: 80,
         image: img("dolce-chocolat"),
         alt: "Dolce Chocolat by Patchi",
@@ -284,10 +283,8 @@ export function findCategory(id: string): Category | undefined {
 
 export function ingredientChips(description: string): string[] {
   if (!description) return [];
-  const parts = description
+  return description
     .split(/[,،]/)
-    .map((part) => part.trim().replace(/\.$/, ""))
+    .map((part) => part.trim().replace(/[.;:]$/, ""))
     .filter((part) => part.length > 0);
-  if (parts.length < 2 || parts.some((part) => part.length > 36)) return [];
-  return parts.slice(0, 5);
 }

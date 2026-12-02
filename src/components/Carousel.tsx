@@ -364,18 +364,12 @@ export function Carousel({ category }: CarouselProps) {
         data-scroll
         className="meta-block no-scrollbar z-10 px-5 pt-2 pb-5 md:px-12 md:pb-0 lg:px-16"
       >
-        {product.description ? (
-          <p data-reveal className="max-w-[38ch] text-[15px] leading-relaxed font-light text-ink/78">
-            {product.description}
-          </p>
-        ) : (
-          <p data-reveal className="sr-only">
-            {product.alt}
-          </p>
-        )}
+        <p data-reveal className="sr-only">
+          {product.description || product.alt}
+        </p>
 
         {chips.length > 0 ? (
-          <ul data-reveal className="mt-4 flex flex-wrap gap-2">
+          <ul data-reveal className="flex flex-wrap gap-2">
             {chips.map((chip) => (
               <li
                 key={chip}

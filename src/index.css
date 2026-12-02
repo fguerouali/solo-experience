@@ -123,6 +123,15 @@ html[lang="ar"] .font-display {
   mask-image: radial-gradient(circle closest-side, #000 80%, transparent 90%);
 }
 
+.slide img.pizza-mask {
+  width: min(84vw, 42vh, 440px);
+  height: min(84vw, 42vh, 440px);
+  max-width: none;
+  max-height: none;
+  object-fit: cover;
+  object-position: center;
+}
+
 .slide img.folded-mask,
 .slide img.hero-mask {
   width: min(72vw, 460px);
@@ -169,6 +178,11 @@ html[lang="ar"] .font-display {
   .slide img {
     max-height: min(70vh, 700px);
     max-width: min(46vw, 680px);
+  }
+
+  .slide img.pizza-mask {
+    width: min(46vw, 70vh, 680px);
+    height: min(46vw, 70vh, 680px);
   }
 
   .slide img.folded-mask {
