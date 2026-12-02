@@ -117,6 +117,7 @@ html[lang="ar"] .font-display {
   pointer-events: none;
 }
 
+.slide img.pizza-mask,
 .slide img.folded-mask {
   -webkit-mask-image: radial-gradient(circle closest-side, #000 80%, transparent 90%);
   mask-image: radial-gradient(circle closest-side, #000 80%, transparent 90%);

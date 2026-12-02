@@ -45,7 +45,7 @@ export const categories: Category[] = [
         description:
           "Sauce tomate San Marzano, mozzarella fior di latte, parmigiano reggiano, basilic, huile d'olive",
         price: 90,
-        image: `${img("margherita")}?v=4`,
+        image: `${img("margherita")}?v=5`,
         alt: "Pizza Margherita",
       },
       {
@@ -54,7 +54,7 @@ export const categories: Category[] = [
         description:
           "Sauce tomate San Marzano, filets d'anchois, olives taggiasche, tomates cerise, câpres, ail, origan, zeste de citron",
         price: 95,
-        image: `${img("puttanesca")}?v=4`,
+        image: `${img("puttanesca")}?v=5`,
         alt: "Pizza Puttanesca",
       },
       {
@@ -63,7 +63,7 @@ export const categories: Category[] = [
         description:
           "Base tomate San Marzano, mozzarella fior di latte, thon TAM ®, oignons caramélisés, câpres, origan",
         price: 100,
-        image: `${img("al-tonno")}?v=4`,
+        image: `${img("al-tonno")}?v=5`,
         alt: "Pizza Al Tonno et oignons caramélisés",
       },
       {
@@ -73,7 +73,7 @@ export const categories: Category[] = [
         description:
           "Sauce tomate San Marzano, mozzarella fior di latte, salami de bœuf piquant Amsellem ®, pecorino romano",
         price: 120,
-        image: `${img("diavola")}?v=4`,
+        image: `${img("diavola")}?v=5`,
         alt: "Pizza Diavola",
       },
       {
@@ -82,7 +82,7 @@ export const categories: Category[] = [
         description:
           "Sauce tomate San Marzano, mozzarella fior di latte, champignons de Paris frais, jambon de bœuf Amsellem ®, grana padano",
         price: 120,
-        image: `${img("regina")}?v=4`,
+        image: `${img("regina")}?v=5`,
         alt: "Pizza Regina",
       },
       {
@@ -92,7 +92,7 @@ export const categories: Category[] = [
         description:
           "Sauce tomate San Marzano, mozzarella fior di latte, jambon de bœuf Amsellem ®, olives taggiasche, cœur d'artichaut grillé, champignons de Paris frais",
         price: 125,
-        image: `${img("capricciosa")}?v=4`,
+        image: `${img("capricciosa")}?v=5`,
         alt: "Pizza La Capricciosa by feu Chef Kimo",
       },
       {
@@ -102,7 +102,7 @@ export const categories: Category[] = [
         description:
           "Pesto alla genovese, mozzarella fior di latte, tomate cerise confite, stracciatella di burrata, parmigiano reggiano, amandes effilées",
         price: 125,
-        image: `${img("solo")}?v=4`,
+        image: `${img("solo")}?v=5`,
         alt: "Pizza Solo",
       },
       {
@@ -111,7 +111,7 @@ export const categories: Category[] = [
         description:
           "Mozzarella fior di latte, ricotta, scamorza affumicata, gorgonzola, figues confites, crème de truffe, grana padano, noix concassées",
         price: 140,
-        image: `${img("cinque-formaggi")}?v=4`,
+        image: `${img("cinque-formaggi")}?v=5`,
         alt: "Pizza Cinque Formaggi",
       },
       {
@@ -120,7 +120,7 @@ export const categories: Category[] = [
         description:
           "Pesto alla genovese, mozzarella fior di latte, jambon de bœuf, stracciatella di burrata, pistaches concassées, basilic, huile d'olive vierge extra",
         price: 145,
-        image: `${img("pistacchio")}?v=4`,
+        image: `${img("pistacchio")}?v=5`,
         alt: "Pizza Pistacchio",
       },
       {
@@ -129,7 +129,7 @@ export const categories: Category[] = [
         description:
           "Ricotta, mozzarella fior di latte, scamorza fumée, champignons de Paris frais, stracciatella, véritables copeaux de truffe, amandes concassées, zeste de citron",
         price: 175,
-        image: `${img("truffly")}?v=4`,
+        image: `${img("truffly")}?v=5`,
         alt: "Pizza La Truffly",
       },
       {
@@ -139,7 +139,7 @@ export const categories: Category[] = [
         description:
           "Mozzarella fior di latte, bresaola, stracciatella di burrata, parmesan, noisettes torréfiées, roquette fraîche, zeste de citron, huile d'olive extra vierge",
         price: 175,
-        image: `${img("bresaola")}?v=4`,
+        image: `${img("bresaola")}?v=5`,
         alt: "Pizza Bresaola by Chef Myriam Ettahri",
       },
     ],
