@@ -291,8 +291,13 @@ export function Carousel({ category }: CarouselProps) {
       <div
         className="name-block z-10 px-5 pt-2 md:px-12 md:pb-2 lg:px-16"
       >
-        <p data-reveal className="text-[11px] tracking-[0.28em] text-white/45 uppercase">
-          {category.label}
+        <p data-reveal className="flex items-center gap-3 text-[11px] tracking-[0.28em] text-white/45 uppercase">
+          <span>{category.label}</span>
+          {category.id === "panuozzo" ? (
+            <span className="rounded-full border border-white/30 px-2.5 py-1 tracking-[0.14em] text-white/80">
+              {t.withChips}
+            </span>
+          ) : null}
         </p>
         <h1
           data-reveal
