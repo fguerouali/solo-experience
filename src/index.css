@@ -201,3 +201,39 @@ html[lang="ar"] .font-display {
     will-change: auto;
   }
 }
+
+/* Commande en ligne : panneaux */
+@keyframes sheet-in {
+  from {
+    transform: translateY(24px);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+
+@keyframes sheet-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.sheet-in {
+  animation: sheet-in 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.sheet-fade {
+  animation: sheet-fade 0.25s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sheet-in,
+  .sheet-fade {
+    animation: none;
+  }
+}

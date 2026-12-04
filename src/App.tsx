@@ -3,6 +3,7 @@ import gsap from "gsap";
 import { Header } from "./components/Header";
 import { Carousel } from "./components/Carousel";
 import { Contact } from "./components/Contact";
+import { OrderLayer } from "./components/order/OrderLayer";
 import { findCategory, navItems, type CategoryId } from "./data/menu";
 import { localizeCategory, useLanguage } from "./i18n/LanguageContext";
 import { usePrefersReducedMotion } from "./hooks/usePrefersReducedMotion";
@@ -57,6 +58,7 @@ export default function App() {
       <main id="experience" className="h-dvh pt-20 md:pt-24">
         {menu ? <Carousel key={`${menu.id}-${lang}`} category={menu} /> : <Contact />}
       </main>
+      <OrderLayer />
     </div>
   );
 }

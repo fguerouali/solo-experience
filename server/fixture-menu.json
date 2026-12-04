@@ -1,0 +1,1885 @@
+{
+ "_note": "Jeu de test hors ligne. Produits, prix et id_produit/id_prix copiés du menu réel de la caisse 4418 (03/12/2026). Les id_tpf et id_titre sont fictifs : en mode live ils viennent du vrai menu.",
+ "menu": {
+  "id": "4418",
+  "designation": "Solo Pizzeria Napoletana",
+  "livraison": true,
+  "emporter": false,
+  "cb": 1,
+  "espece": 1,
+  "pre_commande": false,
+  "indicatif": "212",
+  "isOTP": 1,
+  "devise": "Dhs",
+  "heure_ouverture": "19:00",
+  "heure_fermeture": "23:30",
+  "lat": "33.588021",
+  "lng": "-7.628917",
+  "categories": [
+   {
+    "cat_id": "6",
+    "cat_name": "Pizzas",
+    "produits": [
+     {
+      "id_produit": "3",
+      "id_prix": "3",
+      "designation": "Pizza Margherita",
+      "description": "",
+      "prix": 90,
+      "prixpromo": 0,
+      "declinaisons": [
+       {
+        "id": "3",
+        "label": "",
+        "prix": 90,
+        "prixpromo": 0,
+        "produit_id": "3"
+       }
+      ],
+      "formule": [
+       {
+        "id_titre": "101",
+        "titre": "Choix Boisson",
+        "requis": 0,
+        "nb_choix": 5,
+        "composants": [
+         {
+          "id_tpf": "1001",
+          "id_produit": "21",
+          "id_prix": "22",
+          "designation": "Coca Cola cannette 25cl",
+          "prix": 20
+         },
+         {
+          "id_tpf": "1002",
+          "id_produit": "22",
+          "id_prix": "23",
+          "designation": "Coca Cola Zero cannette 25cl",
+          "prix": 20
+         },
+         {
+          "id_tpf": "1003",
+          "id_produit": "23",
+          "id_prix": "24",
+          "designation": "Oulmes PET 33 cl",
+          "prix": 20
+         },
+         {
+          "id_tpf": "1004",
+          "id_produit": "24",
+          "id_prix": "25",
+          "designation": "Sidi Ali PET 50 cl",
+          "prix": 20
+         },
+         {
+          "id_tpf": "1005",
+          "id_produit": "25",
+          "id_prix": "26",
+          "designation": "Sprite cannette 25cl",
+          "prix": 20
+         }
+        ]
+       },
+       {
+        "id_titre": "102",
+        "titre": "Voulez vous un supplément",
+        "requis": 0,
+        "nb_choix": 10,
+        "composants": [
+         {
+          "id_tpf": "1006",
+          "id_produit": "52",
+          "id_prix": "53",
+          "designation": "Stracciatella",
+          "prix": 25
+         },
+         {
+          "id_tpf": "1007",
+          "id_produit": "53",
+          "id_prix": "54",
+          "designation": "Champignons",
+          "prix": 25
+         },
+         {
+          "id_tpf": "1008",
+          "id_produit": "54",
+          "id_prix": "55",
+          "designation": "Jambon boeuf",
+          "prix": 25
+         },
+         {
+          "id_tpf": "1009",
+          "id_produit": "56",
+          "id_prix": "57",
+          "designation": "Thon",
+          "prix": 25
+         },
+         {
+          "id_tpf": "1010",
+          "id_produit": "57",
+          "id_prix": "58",
+          "designation": "Anchois",
+          "prix": 25
+         }
+        ]
+       }
+      ],
+      "image": ""
+     },
+     {
+      "id_produit": "4",
+      "id_prix": "4",
+      "designation": "Pizza Puttanesca",
+      "description": "",
+      "prix": 95,
+      "prixpromo": 0,
+      "declinaisons": [
+       {
+        "id": "4",
+        "label": "",
+        "prix": 95,
+        "prixpromo": 0,
+        "produit_id": "4"
+       }
+      ],
+      "formule": [
+       {
+        "id_titre": "103",
+        "titre": "Choix Boisson",
+        "requis": 0,
+        "nb_choix": 5,
+        "composants": [
+         {
+          "id_tpf": "1011",
+          "id_produit": "21",
+          "id_prix": "22",
+          "designation": "Coca Cola cannette 25cl",
+          "prix": 20
+         },
+         {
+          "id_tpf": "1012",
+          "id_produit": "22",
+          "id_prix": "23",
+          "designation": "Coca Cola Zero cannette 25cl",
+          "prix": 20
+         },
+         {
+          "id_tpf": "1013",
+          "id_produit": "23",
+          "id_prix": "24",
+          "designation": "Oulmes PET 33 cl",
+          "prix": 20
+         },
+         {
+          "id_tpf": "1014",
+          "id_produit": "24",
+          "id_prix": "25",
+          "designation": "Sidi Ali PET 50 cl",
+          "prix": 20
+         },
+         {
+          "id_tpf": "1015",
+          "id_produit": "25",
+          "id_prix": "26",
+          "designation": "Sprite cannette 25cl",
+          "prix": 20
+         }
+        ]
+       },
+       {
+        "id_titre": "104",
+        "titre": "Voulez vous un supplément",
+        "requis": 0,
+        "nb_choix": 10,
+        "composants": [
+         {
+          "id_tpf": "1016",
+          "id_produit": "52",
+          "id_prix": "53",
+          "designation": "Stracciatella",
+          "prix": 25
+         },
+         {
+          "id_tpf": "1017",
+          "id_produit": "53",
+          "id_prix": "54",
+          "designation": "Champignons",
+          "prix": 25
+         },
+         {
+          "id_tpf": "1018",
+          "id_produit": "54",
+          "id_prix": "55",
+          "designation": "Jambon boeuf",
+          "prix": 25
+         },
+         {
+          "id_tpf": "1019",
+          "id_produit": "56",
+          "id_prix": "57",
+          "designation": "Thon",
+          "prix": 25
+         },
+         {
+          "id_tpf": "1020",
+          "id_produit": "57",
+          "id_prix": "58",
+          "designation": "Anchois",
+          "prix": 25
+         }
+        ]
+       }
+      ],
+      "image": ""
+     },
+     {
+      "id_produit": "5",
+      "id_prix": "5",
+      "designation": "Pizza Al Tonno Oignons Caramelises",
+      "description": "",
+      "prix": 100,
+      "prixpromo": 0,
+      "declinaisons": [
+       {
+        "id": "5",
+        "label": "",
+        "prix": 100,
+        "prixpromo": 0,
+        "produit_id": "5"
+       }
+      ],
+      "formule": [
+       {
+        "id_titre": "105",
+        "titre": "Choix Boisson",
+        "requis": 0,
+        "nb_choix": 5,
+        "composants": [
+         {
+          "id_tpf": "1021",
+          "id_produit": "21",
+          "id_prix": "22",
+          "designation": "Coca Cola cannette 25cl",
+          "prix": 20
+         },
+         {
+          "id_tpf": "1022",
+          "id_produit": "22",
+          "id_prix": "23",
+          "designation": "Coca Cola Zero cannette 25cl",
+          "prix": 20
+         },
+         {
+          "id_tpf": "1023",
+          "id_produit": "23",
+          "id_prix": "24",
+          "designation": "Oulmes PET 33 cl",
+          "prix": 20
+         },
+         {
+          "id_tpf": "1024",
+          "id_produit": "24",
+          "id_prix": "25",
+          "designation": "Sidi Ali PET 50 cl",
+          "prix": 20
+         },
+         {
+          "id_tpf": "1025",
+          "id_produit": "25",
+          "id_prix": "26",
+          "designation": "Sprite cannette 25cl",
+          "prix": 20
+         }
+        ]
+       },
+       {
+        "id_titre": "106",
+        "titre": "Voulez vous un supplément",
+        "requis": 0,
+        "nb_choix": 10,
+        "composants": [
+         {
+          "id_tpf": "1026",
+          "id_produit": "52",
+          "id_prix": "53",
+          "designation": "Stracciatella",
+          "prix": 25
+         },
+         {
+          "id_tpf": "1027",
+          "id_produit": "53",
+          "id_prix": "54",
+          "designation": "Champignons",
+          "prix": 25
+         },
+         {
+          "id_tpf": "1028",
+          "id_produit": "54",
+          "id_prix": "55",
+          "designation": "Jambon boeuf",
+          "prix": 25
+         },
+         {
+          "id_tpf": "1029",
+          "id_produit": "56",
+          "id_prix": "57",
+          "designation": "Thon",
+          "prix": 25
+         },
+         {
+          "id_tpf": "1030",
+          "id_produit": "57",
+          "id_prix": "58",
+          "designation": "Anchois",
+          "prix": 25
+         }
+        ]
+       }
+      ],
+      "image": ""
+     },
+     {
+      "id_produit": "7",
+      "id_prix": "7",
+      "designation": "Pizza Regina",
+      "description": "",
+      "prix": 120,
+      "prixpromo": 0,
+      "declinaisons": [
+       {
+        "id": "7",
+        "label": "",
+        "prix": 120,
+        "prixpromo": 0,
+        "produit_id": "7"
+       }
+      ],
+      "formule": [
+       {
+        "id_titre": "107",
+        "titre": "Choix Boisson",
+        "requis": 0,
+        "nb_choix": 5,
+        "composants": [
+         {
+          "id_tpf": "1031",
+          "id_produit": "21",
+          "id_prix": "22",
+          "designation": "Coca Cola cannette 25cl",
+          "prix": 20
+         },
+         {
+          "id_tpf": "1032",
+          "id_produit": "22",
+          "id_prix": "23",
+          "designation": "Coca Cola Zero cannette 25cl",
+          "prix": 20
+         },
+         {
+          "id_tpf": "1033",
+          "id_produit": "23",
+          "id_prix": "24",
+          "designation": "Oulmes PET 33 cl",
+          "prix": 20
+         },
+         {
+          "id_tpf": "1034",
+          "id_produit": "24",
+          "id_prix": "25",
+          "designation": "Sidi Ali PET 50 cl",
+          "prix": 20
+         },
+         {
+          "id_tpf": "1035",
+          "id_produit": "25",
+          "id_prix": "26",
+          "designation": "Sprite cannette 25cl",
+          "prix": 20
+         }
+        ]
+       },
+       {
+        "id_titre": "108",
+        "titre": "Voulez vous un supplément",
+        "requis": 0,
+        "nb_choix": 10,
+        "composants": [
+         {
+          "id_tpf": "1036",
+          "id_produit": "52",
+          "id_prix": "53",
+          "designation": "Stracciatella",
+          "prix": 25
+         },
+         {
+          "id_tpf": "1037",
+          "id_produit": "53",
+          "id_prix": "54",
+          "designation": "Champignons",
+          "prix": 25
+         },
+         {
+          "id_tpf": "1038",
+          "id_produit": "54",
+          "id_prix": "55",
+          "designation": "Jambon boeuf",
+          "prix": 25
+         },
+         {
+          "id_tpf": "1039",
+          "id_produit": "56",
+          "id_prix": "57",
+          "designation": "Thon",
+          "prix": 25
+         },
+         {
+          "id_tpf": "1040",
+          "id_produit": "57",
+          "id_prix": "58",
+          "designation": "Anchois",
+          "prix": 25
+         }
+        ]
+       }
+      ],
+      "image": ""
+     },
+     {
+      "id_produit": "8",
+      "id_prix": "8",
+      "designation": "Pizza Capricciosa (by feu Chef Kimo)",
+      "description": "",
+      "prix": 125,
+      "prixpromo": 0,
+      "declinaisons": [
+       {
+        "id": "8",
+        "label": "",
+        "prix": 125,
+        "prixpromo": 0,
+        "produit_id": "8"
+       }
+      ],
+      "formule": [
+       {
+        "id_titre": "109",
+        "titre": "Choix Boisson",
+        "requis": 0,
+        "nb_choix": 5,
+        "composants": [
+         {
+          "id_tpf": "1041",
+          "id_produit": "21",
+          "id_prix": "22",
+          "designation": "Coca Cola cannette 25cl",
+          "prix": 20
+         },
+         {
+          "id_tpf": "1042",
+          "id_produit": "22",
+          "id_prix": "23",
+          "designation": "Coca Cola Zero cannette 25cl",
+          "prix": 20
+         },
+         {
+          "id_tpf": "1043",
+          "id_produit": "23",
+          "id_prix": "24",
+          "designation": "Oulmes PET 33 cl",
+          "prix": 20
+         },
+         {
+          "id_tpf": "1044",
+          "id_produit": "24",
+          "id_prix": "25",
+          "designation": "Sidi Ali PET 50 cl",
+          "prix": 20
+         },
+         {
+          "id_tpf": "1045",
+          "id_produit": "25",
+          "id_prix": "26",
+          "designation": "Sprite cannette 25cl",
+          "prix": 20
+         }
+        ]
+       },
+       {
+        "id_titre": "110",
+        "titre": "Voulez vous un supplément",
+        "requis": 0,
+        "nb_choix": 10,
+        "composants": [
+         {
+          "id_tpf": "1046",
+          "id_produit": "52",
+          "id_prix": "53",
+          "designation": "Stracciatella",
+          "prix": 25
+         },
+         {
+          "id_tpf": "1047",
+          "id_produit": "53",
+          "id_prix": "54",
+          "designation": "Champignons",
+          "prix": 25
+         },
+         {
+          "id_tpf": "1048",
+          "id_produit": "54",
+          "id_prix": "55",
+          "designation": "Jambon boeuf",
+          "prix": 25
+         },
+         {
+          "id_tpf": "1049",
+          "id_produit": "56",
+          "id_prix": "57",
+          "designation": "Thon",
+          "prix": 25
+         },
+         {
+          "id_tpf": "1050",
+          "id_produit": "57",
+          "id_prix": "58",
+          "designation": "Anchois",
+          "prix": 25
+         }
+        ]
+       }
+      ],
+      "image": ""
+     },
+     {
+      "id_produit": "9",
+      "id_prix": "9",
+      "designation": "Pizza Solo",
+      "description": "",
+      "prix": 125,
+      "prixpromo": 0,
+      "declinaisons": [
+       {
+        "id": "9",
+        "label": "",
+        "prix": 125,
+        "prixpromo": 0,
+        "produit_id": "9"
+       }
+      ],
+      "formule": [
+       {
+        "id_titre": "111",
+        "titre": "Choix Boisson",
+        "requis": 0,
+        "nb_choix": 5,
+        "composants": [
+         {
+          "id_tpf": "1051",
+          "id_produit": "21",
+          "id_prix": "22",
+          "designation": "Coca Cola cannette 25cl",
+          "prix": 20
+         },
+         {
+          "id_tpf": "1052",
+          "id_produit": "22",
+          "id_prix": "23",
+          "designation": "Coca Cola Zero cannette 25cl",
+          "prix": 20
+         },
+         {
+          "id_tpf": "1053",
+          "id_produit": "23",
+          "id_prix": "24",
+          "designation": "Oulmes PET 33 cl",
+          "prix": 20
+         },
+         {
+          "id_tpf": "1054",
+          "id_produit": "24",
+          "id_prix": "25",
+          "designation": "Sidi Ali PET 50 cl",
+          "prix": 20
+         },
+         {
+          "id_tpf": "1055",
+          "id_produit": "25",
+          "id_prix": "26",
+          "designation": "Sprite cannette 25cl",
+          "prix": 20
+         }
+        ]
+       },
+       {
+        "id_titre": "112",
+        "titre": "Voulez vous un supplément",
+        "requis": 0,
+        "nb_choix": 10,
+        "composants": [
+         {
+          "id_tpf": "1056",
+          "id_produit": "52",
+          "id_prix": "53",
+          "designation": "Stracciatella",
+          "prix": 25
+         },
+         {
+          "id_tpf": "1057",
+          "id_produit": "53",
+          "id_prix": "54",
+          "designation": "Champignons",
+          "prix": 25
+         },
+         {
+          "id_tpf": "1058",
+          "id_produit": "54",
+          "id_prix": "55",
+          "designation": "Jambon boeuf",
+          "prix": 25
+         },
+         {
+          "id_tpf": "1059",
+          "id_produit": "56",
+          "id_prix": "57",
+          "designation": "Thon",
+          "prix": 25
+         },
+         {
+          "id_tpf": "1060",
+          "id_produit": "57",
+          "id_prix": "58",
+          "designation": "Anchois",
+          "prix": 25
+         }
+        ]
+       }
+      ],
+      "image": ""
+     },
+     {
+      "id_produit": "10",
+      "id_prix": "10",
+      "designation": "Pizza Cinque Formaggi",
+      "description": "",
+      "prix": 140,
+      "prixpromo": 0,
+      "declinaisons": [
+       {
+        "id": "10",
+        "label": "",
+        "prix": 140,
+        "prixpromo": 0,
+        "produit_id": "10"
+       }
+      ],
+      "formule": [
+       {
+        "id_titre": "113",
+        "titre": "Choix Boisson",
+        "requis": 0,
+        "nb_choix": 5,
+        "composants": [
+         {
+          "id_tpf": "1061",
+          "id_produit": "21",
+          "id_prix": "22",
+          "designation": "Coca Cola cannette 25cl",
+          "prix": 20
+         },
+         {
+          "id_tpf": "1062",
+          "id_produit": "22",
+          "id_prix": "23",
+          "designation": "Coca Cola Zero cannette 25cl",
+          "prix": 20
+         },
+         {
+          "id_tpf": "1063",
+          "id_produit": "23",
+          "id_prix": "24",
+          "designation": "Oulmes PET 33 cl",
+          "prix": 20
+         },
+         {
+          "id_tpf": "1064",
+          "id_produit": "24",
+          "id_prix": "25",
+          "designation": "Sidi Ali PET 50 cl",
+          "prix": 20
+         },
+         {
+          "id_tpf": "1065",
+          "id_produit": "25",
+          "id_prix": "26",
+          "designation": "Sprite cannette 25cl",
+          "prix": 20
+         }
+        ]
+       },
+       {
+        "id_titre": "114",
+        "titre": "Voulez vous un supplément",
+        "requis": 0,
+        "nb_choix": 10,
+        "composants": [
+         {
+          "id_tpf": "1066",
+          "id_produit": "52",
+          "id_prix": "53",
+          "designation": "Stracciatella",
+          "prix": 25
+         },
+         {
+          "id_tpf": "1067",
+          "id_produit": "53",
+          "id_prix": "54",
+          "designation": "Champignons",
+          "prix": 25
+         },
+         {
+          "id_tpf": "1068",
+          "id_produit": "54",
+          "id_prix": "55",
+          "designation": "Jambon boeuf",
+          "prix": 25
+         },
+         {
+          "id_tpf": "1069",
+          "id_produit": "56",
+          "id_prix": "57",
+          "designation": "Thon",
+          "prix": 25
+         },
+         {
+          "id_tpf": "1070",
+          "id_produit": "57",
+          "id_prix": "58",
+          "designation": "Anchois",
+          "prix": 25
+         }
+        ]
+       }
+      ],
+      "image": ""
+     },
+     {
+      "id_produit": "11",
+      "id_prix": "11",
+      "designation": "Pizza Pistacchio",
+      "description": "",
+      "prix": 145,
+      "prixpromo": 0,
+      "declinaisons": [
+       {
+        "id": "11",
+        "label": "",
+        "prix": 145,
+        "prixpromo": 0,
+        "produit_id": "11"
+       }
+      ],
+      "formule": [
+       {
+        "id_titre": "115",
+        "titre": "Choix Boisson",
+        "requis": 0,
+        "nb_choix": 5,
+        "composants": [
+         {
+          "id_tpf": "1071",
+          "id_produit": "21",
+          "id_prix": "22",
+          "designation": "Coca Cola cannette 25cl",
+          "prix": 20
+         },
+         {
+          "id_tpf": "1072",
+          "id_produit": "22",
+          "id_prix": "23",
+          "designation": "Coca Cola Zero cannette 25cl",
+          "prix": 20
+         },
+         {
+          "id_tpf": "1073",
+          "id_produit": "23",
+          "id_prix": "24",
+          "designation": "Oulmes PET 33 cl",
+          "prix": 20
+         },
+         {
+          "id_tpf": "1074",
+          "id_produit": "24",
+          "id_prix": "25",
+          "designation": "Sidi Ali PET 50 cl",
+          "prix": 20
+         },
+         {
+          "id_tpf": "1075",
+          "id_produit": "25",
+          "id_prix": "26",
+          "designation": "Sprite cannette 25cl",
+          "prix": 20
+         }
+        ]
+       },
+       {
+        "id_titre": "116",
+        "titre": "Voulez vous un supplément",
+        "requis": 0,
+        "nb_choix": 10,
+        "composants": [
+         {
+          "id_tpf": "1076",
+          "id_produit": "52",
+          "id_prix": "53",
+          "designation": "Stracciatella",
+          "prix": 25
+         },
+         {
+          "id_tpf": "1077",
+          "id_produit": "53",
+          "id_prix": "54",
+          "designation": "Champignons",
+          "prix": 25
+         },
+         {
+          "id_tpf": "1078",
+          "id_produit": "54",
+          "id_prix": "55",
+          "designation": "Jambon boeuf",
+          "prix": 25
+         },
+         {
+          "id_tpf": "1079",
+          "id_produit": "56",
+          "id_prix": "57",
+          "designation": "Thon",
+          "prix": 25
+         },
+         {
+          "id_tpf": "1080",
+          "id_produit": "57",
+          "id_prix": "58",
+          "designation": "Anchois",
+          "prix": 25
+         }
+        ]
+       }
+      ],
+      "image": ""
+     },
+     {
+      "id_produit": "12",
+      "id_prix": "12",
+      "designation": "PIZZA La TRUFFLY",
+      "description": "",
+      "prix": 175,
+      "prixpromo": 0,
+      "declinaisons": [
+       {
+        "id": "12",
+        "label": "",
+        "prix": 175,
+        "prixpromo": 0,
+        "produit_id": "12"
+       }
+      ],
+      "formule": [
+       {
+        "id_titre": "117",
+        "titre": "Choix Boisson",
+        "requis": 0,
+        "nb_choix": 5,
+        "composants": [
+         {
+          "id_tpf": "1081",
+          "id_produit": "21",
+          "id_prix": "22",
+          "designation": "Coca Cola cannette 25cl",
+          "prix": 20
+         },
+         {
+          "id_tpf": "1082",
+          "id_produit": "22",
+          "id_prix": "23",
+          "designation": "Coca Cola Zero cannette 25cl",
+          "prix": 20
+         },
+         {
+          "id_tpf": "1083",
+          "id_produit": "23",
+          "id_prix": "24",
+          "designation": "Oulmes PET 33 cl",
+          "prix": 20
+         },
+         {
+          "id_tpf": "1084",
+          "id_produit": "24",
+          "id_prix": "25",
+          "designation": "Sidi Ali PET 50 cl",
+          "prix": 20
+         },
+         {
+          "id_tpf": "1085",
+          "id_produit": "25",
+          "id_prix": "26",
+          "designation": "Sprite cannette 25cl",
+          "prix": 20
+         }
+        ]
+       },
+       {
+        "id_titre": "118",
+        "titre": "Voulez vous un supplément",
+        "requis": 0,
+        "nb_choix": 10,
+        "composants": [
+         {
+          "id_tpf": "1086",
+          "id_produit": "52",
+          "id_prix": "53",
+          "designation": "Stracciatella",
+          "prix": 25
+         },
+         {
+          "id_tpf": "1087",
+          "id_produit": "53",
+          "id_prix": "54",
+          "designation": "Champignons",
+          "prix": 25
+         },
+         {
+          "id_tpf": "1088",
+          "id_produit": "54",
+          "id_prix": "55",
+          "designation": "Jambon boeuf",
+          "prix": 25
+         },
+         {
+          "id_tpf": "1089",
+          "id_produit": "56",
+          "id_prix": "57",
+          "designation": "Thon",
+          "prix": 25
+         },
+         {
+          "id_tpf": "1090",
+          "id_produit": "57",
+          "id_prix": "58",
+          "designation": "Anchois",
+          "prix": 25
+         }
+        ]
+       }
+      ],
+      "image": ""
+     },
+     {
+      "id_produit": "13",
+      "id_prix": "13",
+      "designation": "Pizza Bresaola (by Chef Myriam Ettahri)",
+      "description": "",
+      "prix": 175,
+      "prixpromo": 0,
+      "declinaisons": [
+       {
+        "id": "13",
+        "label": "",
+        "prix": 175,
+        "prixpromo": 0,
+        "produit_id": "13"
+       }
+      ],
+      "formule": [
+       {
+        "id_titre": "119",
+        "titre": "Choix Boisson",
+        "requis": 0,
+        "nb_choix": 5,
+        "composants": [
+         {
+          "id_tpf": "1091",
+          "id_produit": "21",
+          "id_prix": "22",
+          "designation": "Coca Cola cannette 25cl",
+          "prix": 20
+         },
+         {
+          "id_tpf": "1092",
+          "id_produit": "22",
+          "id_prix": "23",
+          "designation": "Coca Cola Zero cannette 25cl",
+          "prix": 20
+         },
+         {
+          "id_tpf": "1093",
+          "id_produit": "23",
+          "id_prix": "24",
+          "designation": "Oulmes PET 33 cl",
+          "prix": 20
+         },
+         {
+          "id_tpf": "1094",
+          "id_produit": "24",
+          "id_prix": "25",
+          "designation": "Sidi Ali PET 50 cl",
+          "prix": 20
+         },
+         {
+          "id_tpf": "1095",
+          "id_produit": "25",
+          "id_prix": "26",
+          "designation": "Sprite cannette 25cl",
+          "prix": 20
+         }
+        ]
+       },
+       {
+        "id_titre": "120",
+        "titre": "Voulez vous un supplément",
+        "requis": 0,
+        "nb_choix": 10,
+        "composants": [
+         {
+          "id_tpf": "1096",
+          "id_produit": "52",
+          "id_prix": "53",
+          "designation": "Stracciatella",
+          "prix": 25
+         },
+         {
+          "id_tpf": "1097",
+          "id_produit": "53",
+          "id_prix": "54",
+          "designation": "Champignons",
+          "prix": 25
+         },
+         {
+          "id_tpf": "1098",
+          "id_produit": "54",
+          "id_prix": "55",
+          "designation": "Jambon boeuf",
+          "prix": 25
+         },
+         {
+          "id_tpf": "1099",
+          "id_produit": "56",
+          "id_prix": "57",
+          "designation": "Thon",
+          "prix": 25
+         },
+         {
+          "id_tpf": "1100",
+          "id_produit": "57",
+          "id_prix": "58",
+          "designation": "Anchois",
+          "prix": 25
+         }
+        ]
+       }
+      ],
+      "image": ""
+     },
+     {
+      "id_produit": "6",
+      "id_prix": "6",
+      "designation": "Pizza Diavola",
+      "description": "",
+      "prix": 120,
+      "prixpromo": 0,
+      "declinaisons": [
+       {
+        "id": "6",
+        "label": "",
+        "prix": 120,
+        "prixpromo": 0,
+        "produit_id": "6"
+       }
+      ],
+      "formule": [
+       {
+        "id_titre": "121",
+        "titre": "Choix Boisson",
+        "requis": 0,
+        "nb_choix": 5,
+        "composants": [
+         {
+          "id_tpf": "1101",
+          "id_produit": "21",
+          "id_prix": "22",
+          "designation": "Coca Cola cannette 25cl",
+          "prix": 20
+         },
+         {
+          "id_tpf": "1102",
+          "id_produit": "22",
+          "id_prix": "23",
+          "designation": "Coca Cola Zero cannette 25cl",
+          "prix": 20
+         },
+         {
+          "id_tpf": "1103",
+          "id_produit": "23",
+          "id_prix": "24",
+          "designation": "Oulmes PET 33 cl",
+          "prix": 20
+         },
+         {
+          "id_tpf": "1104",
+          "id_produit": "24",
+          "id_prix": "25",
+          "designation": "Sidi Ali PET 50 cl",
+          "prix": 20
+         },
+         {
+          "id_tpf": "1105",
+          "id_produit": "25",
+          "id_prix": "26",
+          "designation": "Sprite cannette 25cl",
+          "prix": 20
+         }
+        ]
+       },
+       {
+        "id_titre": "122",
+        "titre": "Voulez vous un supplément",
+        "requis": 0,
+        "nb_choix": 10,
+        "composants": [
+         {
+          "id_tpf": "1106",
+          "id_produit": "52",
+          "id_prix": "53",
+          "designation": "Stracciatella",
+          "prix": 25
+         },
+         {
+          "id_tpf": "1107",
+          "id_produit": "53",
+          "id_prix": "54",
+          "designation": "Champignons",
+          "prix": 25
+         },
+         {
+          "id_tpf": "1108",
+          "id_produit": "54",
+          "id_prix": "55",
+          "designation": "Jambon boeuf",
+          "prix": 25
+         },
+         {
+          "id_tpf": "1109",
+          "id_produit": "56",
+          "id_prix": "57",
+          "designation": "Thon",
+          "prix": 25
+         },
+         {
+          "id_tpf": "1110",
+          "id_produit": "57",
+          "id_prix": "58",
+          "designation": "Anchois",
+          "prix": 25
+         }
+        ]
+       }
+      ],
+      "image": ""
+     }
+    ]
+   },
+   {
+    "cat_id": "7",
+    "cat_name": "Dips",
+    "produits": [
+     {
+      "id_produit": "35",
+      "id_prix": "36",
+      "designation": "Creme de truffe noire",
+      "description": "",
+      "prix": 10,
+      "prixpromo": 0,
+      "declinaisons": [
+       {
+        "id": "36",
+        "label": "",
+        "prix": 10,
+        "prixpromo": 0,
+        "produit_id": "35"
+       }
+      ],
+      "formule": [],
+      "image": ""
+     },
+     {
+      "id_produit": "36",
+      "id_prix": "37",
+      "designation": "Pesto alla genovese",
+      "description": "",
+      "prix": 7,
+      "prixpromo": 0,
+      "declinaisons": [
+       {
+        "id": "37",
+        "label": "",
+        "prix": 7,
+        "prixpromo": 0,
+        "produit_id": "36"
+       }
+      ],
+      "formule": [],
+      "image": ""
+     },
+     {
+      "id_produit": "37",
+      "id_prix": "38",
+      "designation": "Crème Ricotta",
+      "description": "",
+      "prix": 7,
+      "prixpromo": 0,
+      "declinaisons": [
+       {
+        "id": "38",
+        "label": "",
+        "prix": 7,
+        "prixpromo": 0,
+        "produit_id": "37"
+       }
+      ],
+      "formule": [],
+      "image": ""
+     }
+    ]
+   },
+   {
+    "cat_id": "8",
+    "cat_name": "Panuozzo",
+    "produits": [
+     {
+      "id_produit": "38",
+      "id_prix": "39",
+      "designation": "DOLCE PARMA servi avec Chips et boisson.",
+      "description": "",
+      "prix": 109,
+      "prixpromo": 0,
+      "declinaisons": [
+       {
+        "id": "39",
+        "label": "",
+        "prix": 109,
+        "prixpromo": 0,
+        "produit_id": "38"
+       }
+      ],
+      "formule": [
+       {
+        "id_titre": "123",
+        "titre": "Choix Boisson",
+        "requis": 1,
+        "nb_choix": 1,
+        "composants": [
+         {
+          "id_tpf": "1111",
+          "id_produit": "21",
+          "id_prix": "22",
+          "designation": "Coca Cola cannette",
+          "prix": 0
+         },
+         {
+          "id_tpf": "1112",
+          "id_produit": "22",
+          "id_prix": "23",
+          "designation": "Coca Cola Zero cannette",
+          "prix": 0
+         },
+         {
+          "id_tpf": "1113",
+          "id_produit": "23",
+          "id_prix": "24",
+          "designation": "Oulmes PET 33 cl",
+          "prix": 0
+         },
+         {
+          "id_tpf": "1114",
+          "id_produit": "24",
+          "id_prix": "25",
+          "designation": "Sidi Ali PET 50 cl",
+          "prix": 0
+         },
+         {
+          "id_tpf": "1115",
+          "id_produit": "25",
+          "id_prix": "26",
+          "designation": "Sprite cannette",
+          "prix": 0
+         },
+         {
+          "id_tpf": "1116",
+          "id_produit": "60",
+          "id_prix": "61",
+          "designation": "San Pellegrino Citron",
+          "prix": 10
+         },
+         {
+          "id_tpf": "1117",
+          "id_produit": "61",
+          "id_prix": "62",
+          "designation": "Rien",
+          "prix": 0
+         },
+         {
+          "id_tpf": "1118",
+          "id_produit": "62",
+          "id_prix": "63",
+          "designation": "Spicy Ginger Beer",
+          "prix": 15
+         }
+        ]
+       },
+       {
+        "id_titre": "124",
+        "titre": "Voulez vous ajouter un dessert",
+        "requis": 0,
+        "nb_choix": 1,
+        "composants": [
+         {
+          "id_tpf": "1119",
+          "id_produit": "15",
+          "id_prix": "15",
+          "designation": "DOLCE by Patchi",
+          "prix": 80
+         },
+         {
+          "id_tpf": "1120",
+          "id_produit": "14",
+          "id_prix": "14",
+          "designation": "Tiramisu fait maison",
+          "prix": 70
+         }
+        ]
+       }
+      ],
+      "image": ""
+     },
+     {
+      "id_produit": "42",
+      "id_prix": "43",
+      "designation": "TONNO servi avec Chips et boisson.",
+      "description": "",
+      "prix": 89,
+      "prixpromo": 0,
+      "declinaisons": [
+       {
+        "id": "43",
+        "label": "",
+        "prix": 89,
+        "prixpromo": 0,
+        "produit_id": "42"
+       }
+      ],
+      "formule": [
+       {
+        "id_titre": "125",
+        "titre": "Choix Boisson",
+        "requis": 1,
+        "nb_choix": 1,
+        "composants": [
+         {
+          "id_tpf": "1121",
+          "id_produit": "21",
+          "id_prix": "22",
+          "designation": "Coca Cola cannette",
+          "prix": 0
+         },
+         {
+          "id_tpf": "1122",
+          "id_produit": "22",
+          "id_prix": "23",
+          "designation": "Coca Cola Zero cannette",
+          "prix": 0
+         },
+         {
+          "id_tpf": "1123",
+          "id_produit": "23",
+          "id_prix": "24",
+          "designation": "Oulmes PET 33 cl",
+          "prix": 0
+         },
+         {
+          "id_tpf": "1124",
+          "id_produit": "24",
+          "id_prix": "25",
+          "designation": "Sidi Ali PET 50 cl",
+          "prix": 0
+         },
+         {
+          "id_tpf": "1125",
+          "id_produit": "25",
+          "id_prix": "26",
+          "designation": "Sprite cannette",
+          "prix": 0
+         },
+         {
+          "id_tpf": "1126",
+          "id_produit": "60",
+          "id_prix": "61",
+          "designation": "San Pellegrino Citron",
+          "prix": 10
+         },
+         {
+          "id_tpf": "1127",
+          "id_produit": "61",
+          "id_prix": "62",
+          "designation": "Rien",
+          "prix": 0
+         },
+         {
+          "id_tpf": "1128",
+          "id_produit": "62",
+          "id_prix": "63",
+          "designation": "Spicy Ginger Beer",
+          "prix": 15
+         }
+        ]
+       },
+       {
+        "id_titre": "126",
+        "titre": "Voulez vous ajouter un dessert",
+        "requis": 0,
+        "nb_choix": 1,
+        "composants": [
+         {
+          "id_tpf": "1129",
+          "id_produit": "15",
+          "id_prix": "15",
+          "designation": "DOLCE by Patchi",
+          "prix": 80
+         },
+         {
+          "id_tpf": "1130",
+          "id_produit": "14",
+          "id_prix": "14",
+          "designation": "Tiramisu fait maison",
+          "prix": 70
+         }
+        ]
+       }
+      ],
+      "image": ""
+     },
+     {
+      "id_produit": "51",
+      "id_prix": "52",
+      "designation": "BRESAOLA servi avec Chips et boisson.",
+      "description": "",
+      "prix": 115,
+      "prixpromo": 0,
+      "declinaisons": [
+       {
+        "id": "52",
+        "label": "",
+        "prix": 115,
+        "prixpromo": 0,
+        "produit_id": "51"
+       }
+      ],
+      "formule": [
+       {
+        "id_titre": "127",
+        "titre": "Choix Boisson",
+        "requis": 1,
+        "nb_choix": 1,
+        "composants": [
+         {
+          "id_tpf": "1131",
+          "id_produit": "21",
+          "id_prix": "22",
+          "designation": "Coca Cola cannette",
+          "prix": 0
+         },
+         {
+          "id_tpf": "1132",
+          "id_produit": "22",
+          "id_prix": "23",
+          "designation": "Coca Cola Zero cannette",
+          "prix": 0
+         },
+         {
+          "id_tpf": "1133",
+          "id_produit": "23",
+          "id_prix": "24",
+          "designation": "Oulmes PET 33 cl",
+          "prix": 0
+         },
+         {
+          "id_tpf": "1134",
+          "id_produit": "24",
+          "id_prix": "25",
+          "designation": "Sidi Ali PET 50 cl",
+          "prix": 0
+         },
+         {
+          "id_tpf": "1135",
+          "id_produit": "25",
+          "id_prix": "26",
+          "designation": "Sprite cannette",
+          "prix": 0
+         },
+         {
+          "id_tpf": "1136",
+          "id_produit": "60",
+          "id_prix": "61",
+          "designation": "San Pellegrino Citron",
+          "prix": 10
+         },
+         {
+          "id_tpf": "1137",
+          "id_produit": "61",
+          "id_prix": "62",
+          "designation": "Rien",
+          "prix": 0
+         },
+         {
+          "id_tpf": "1138",
+          "id_produit": "62",
+          "id_prix": "63",
+          "designation": "Spicy Ginger Beer",
+          "prix": 15
+         }
+        ]
+       },
+       {
+        "id_titre": "128",
+        "titre": "Voulez vous ajouter un dessert",
+        "requis": 0,
+        "nb_choix": 1,
+        "composants": [
+         {
+          "id_tpf": "1139",
+          "id_produit": "15",
+          "id_prix": "15",
+          "designation": "DOLCE by Patchi",
+          "prix": 80
+         },
+         {
+          "id_tpf": "1140",
+          "id_produit": "14",
+          "id_prix": "14",
+          "designation": "Tiramisu fait maison",
+          "prix": 70
+         }
+        ]
+       }
+      ],
+      "image": ""
+     },
+     {
+      "id_produit": "58",
+      "id_prix": "59",
+      "designation": "TRICOLORE VEGE servi avec Chips et boisson.",
+      "description": "",
+      "prix": 95,
+      "prixpromo": 0,
+      "declinaisons": [
+       {
+        "id": "59",
+        "label": "",
+        "prix": 95,
+        "prixpromo": 0,
+        "produit_id": "58"
+       }
+      ],
+      "formule": [
+       {
+        "id_titre": "129",
+        "titre": "Choix Boisson",
+        "requis": 1,
+        "nb_choix": 1,
+        "composants": [
+         {
+          "id_tpf": "1141",
+          "id_produit": "21",
+          "id_prix": "22",
+          "designation": "Coca Cola cannette",
+          "prix": 0
+         },
+         {
+          "id_tpf": "1142",
+          "id_produit": "22",
+          "id_prix": "23",
+          "designation": "Coca Cola Zero cannette",
+          "prix": 0
+         },
+         {
+          "id_tpf": "1143",
+          "id_produit": "23",
+          "id_prix": "24",
+          "designation": "Oulmes PET 33 cl",
+          "prix": 0
+         },
+         {
+          "id_tpf": "1144",
+          "id_produit": "24",
+          "id_prix": "25",
+          "designation": "Sidi Ali PET 50 cl",
+          "prix": 0
+         },
+         {
+          "id_tpf": "1145",
+          "id_produit": "25",
+          "id_prix": "26",
+          "designation": "Sprite cannette",
+          "prix": 0
+         },
+         {
+          "id_tpf": "1146",
+          "id_produit": "60",
+          "id_prix": "61",
+          "designation": "San Pellegrino Citron",
+          "prix": 10
+         },
+         {
+          "id_tpf": "1147",
+          "id_produit": "61",
+          "id_prix": "62",
+          "designation": "Rien",
+          "prix": 0
+         },
+         {
+          "id_tpf": "1148",
+          "id_produit": "62",
+          "id_prix": "63",
+          "designation": "Spicy Ginger Beer",
+          "prix": 15
+         }
+        ]
+       }
+      ],
+      "image": ""
+     }
+    ]
+   },
+   {
+    "cat_id": "9",
+    "cat_name": "Entrée & Dessert",
+    "produits": [
+     {
+      "id_produit": "1",
+      "id_prix": "1",
+      "designation": "Piccolini",
+      "description": "",
+      "prix": 65,
+      "prixpromo": 0,
+      "declinaisons": [
+       {
+        "id": "1",
+        "label": "",
+        "prix": 65,
+        "prixpromo": 0,
+        "produit_id": "1"
+       }
+      ],
+      "formule": [],
+      "image": ""
+     },
+     {
+      "id_produit": "2",
+      "id_prix": "2",
+      "designation": "Lombardia",
+      "description": "",
+      "prix": 85,
+      "prixpromo": 0,
+      "declinaisons": [
+       {
+        "id": "2",
+        "label": "",
+        "prix": 85,
+        "prixpromo": 0,
+        "produit_id": "2"
+       }
+      ],
+      "formule": [],
+      "image": ""
+     },
+     {
+      "id_produit": "14",
+      "id_prix": "14",
+      "designation": "Tiramisu Maison",
+      "description": "",
+      "prix": 70,
+      "prixpromo": 0,
+      "declinaisons": [
+       {
+        "id": "14",
+        "label": "",
+        "prix": 70,
+        "prixpromo": 0,
+        "produit_id": "14"
+       }
+      ],
+      "formule": [],
+      "image": ""
+     },
+     {
+      "id_produit": "15",
+      "id_prix": "15",
+      "designation": "DOLCE by Patchi",
+      "description": "",
+      "prix": 80,
+      "prixpromo": 0,
+      "declinaisons": [
+       {
+        "id": "15",
+        "label": "",
+        "prix": 80,
+        "prixpromo": 0,
+        "produit_id": "15"
+       }
+      ],
+      "formule": [
+       {
+        "id_titre": "130",
+        "titre": "Quel nappage souhaitez-vous ?",
+        "requis": 0,
+        "nb_choix": 3,
+        "composants": [
+         {
+          "id_tpf": "1149",
+          "id_produit": "70",
+          "id_prix": "71",
+          "designation": "Rien",
+          "prix": 0
+         },
+         {
+          "id_tpf": "1150",
+          "id_produit": "71",
+          "id_prix": "72",
+          "designation": "Noisettes concassées",
+          "prix": 0
+         },
+         {
+          "id_tpf": "1151",
+          "id_produit": "72",
+          "id_prix": "73",
+          "designation": "Pistache",
+          "prix": 0
+         },
+         {
+          "id_tpf": "1152",
+          "id_produit": "73",
+          "id_prix": "74",
+          "designation": "Amandes effilées",
+          "prix": 0
+         }
+        ]
+       }
+      ],
+      "image": ""
+     }
+    ]
+   },
+   {
+    "cat_id": "10",
+    "cat_name": "Boissons",
+    "produits": [
+     {
+      "id_produit": "21",
+      "id_prix": "22",
+      "designation": "Coca Cola cannette 33cl",
+      "description": "",
+      "prix": 20,
+      "prixpromo": 0,
+      "declinaisons": [
+       {
+        "id": "22",
+        "label": "",
+        "prix": 20,
+        "prixpromo": 0,
+        "produit_id": "21"
+       }
+      ],
+      "formule": [],
+      "image": ""
+     },
+     {
+      "id_produit": "22",
+      "id_prix": "23",
+      "designation": "Coca Cola Zero cannette 33cl",
+      "description": "",
+      "prix": 20,
+      "prixpromo": 0,
+      "declinaisons": [
+       {
+        "id": "23",
+        "label": "",
+        "prix": 20,
+        "prixpromo": 0,
+        "produit_id": "22"
+       }
+      ],
+      "formule": [],
+      "image": ""
+     },
+     {
+      "id_produit": "25",
+      "id_prix": "26",
+      "designation": "Sprite cannette 33cl",
+      "description": "",
+      "prix": 20,
+      "prixpromo": 0,
+      "declinaisons": [
+       {
+        "id": "26",
+        "label": "",
+        "prix": 20,
+        "prixpromo": 0,
+        "produit_id": "25"
+       }
+      ],
+      "formule": [],
+      "image": ""
+     },
+     {
+      "id_produit": "23",
+      "id_prix": "24",
+      "designation": "Oulmes PET 33 cl",
+      "description": "",
+      "prix": 20,
+      "prixpromo": 0,
+      "declinaisons": [
+       {
+        "id": "24",
+        "label": "",
+        "prix": 20,
+        "prixpromo": 0,
+        "produit_id": "23"
+       }
+      ],
+      "formule": [],
+      "image": ""
+     },
+     {
+      "id_produit": "24",
+      "id_prix": "25",
+      "designation": "Sidi Ali PET 33 cl",
+      "description": "",
+      "prix": 20,
+      "prixpromo": 0,
+      "declinaisons": [
+       {
+        "id": "25",
+        "label": "",
+        "prix": 20,
+        "prixpromo": 0,
+        "produit_id": "24"
+       }
+      ],
+      "formule": [],
+      "image": ""
+     }
+    ]
+   }
+  ],
+  "proposition": []
+ }
+}
