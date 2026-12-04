@@ -8,7 +8,6 @@ import {
 } from "../data/menu";
 import { usePrefersReducedMotion } from "../hooks/usePrefersReducedMotion";
 import { useLanguage } from "../i18n/LanguageContext";
-import { AddToCart } from "./order/AddToCart";
 
 type CarouselProps = {
   category: Category;
@@ -407,10 +406,6 @@ export function Carousel({ category }: CarouselProps) {
             </>
           )}
         </p>
-
-        <div data-reveal className="mt-5">
-          <AddToCart product={product} categoryId={category.id} />
-        </div>
 
         <div data-reveal className="mt-5 flex items-center gap-4 md:mt-7">
           <p className="text-sm tracking-[0.22em] text-white/80 tabular-nums" aria-live="polite">
