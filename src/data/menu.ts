@@ -67,6 +67,15 @@ export const categories: Category[] = [
         alt: "Pizza Al Tonno et oignons caramélisés",
       },
       {
+        id: "melanzane",
+        name: "Melanzane",
+        description:
+          "Sauce tomate San Marzano, aubergine, ricotta, mozzarella fior di latte, grana padano, tomates cerises, thym, huile d'olive extra vierge",
+        price: 105,
+        image: `${img("melanzane")}?v=5`,
+        alt: "Pizza Melanzane",
+      },
+      {
         id: "diavola",
         name: "Diavola",
         spicy: true,

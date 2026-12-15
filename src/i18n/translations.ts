@@ -226,6 +226,11 @@ const en: Record<string, ProductText> = {
     description:
       "San Marzano tomato base, mozzarella fior di latte, TAM ® tuna, caramelised onions, capers, oregano",
   },
+  melanzane: {
+    description:
+      "San Marzano tomato sauce, eggplant, ricotta, mozzarella fior di latte, Grana Padano, cherry tomatoes, thyme, extra virgin olive oil",
+    alt: "Melanzane pizza",
+  },
   margherita: {
     description: "San Marzano tomato sauce, mozzarella fior di latte, Parmigiano Reggiano, basil, olive oil",
   },
@@ -318,6 +323,11 @@ const es: Record<string, ProductText> = {
     alt: "Pizza Al Tonno y cebollas caramelizadas",
     description:
       "Base de tomate San Marzano, mozzarella fior di latte, atún TAM ®, cebollas caramelizadas, alcaparras, orégano",
+  },
+  melanzane: {
+    description:
+      "Salsa de tomate San Marzano, berenjena, ricotta, mozzarella fior di latte, Grana Padano, tomates cherry, tomillo, aceite de oliva virgen extra",
+    alt: "Pizza Melanzane",
   },
   margherita: {
     description: "Salsa de tomate San Marzano, mozzarella fior di latte, Parmigiano Reggiano, albahaca, aceite de oliva",
@@ -412,6 +422,11 @@ const it: Record<string, ProductText> = {
     description:
       "Base di pomodoro San Marzano, mozzarella fior di latte, tonno TAM ®, cipolle caramellate, capperi, origano",
   },
+  melanzane: {
+    description:
+      "Salsa di pomodoro San Marzano, melanzane, ricotta, mozzarella fior di latte, Grana Padano, pomodorini, timo, olio extravergine d'oliva",
+    alt: "Pizza Melanzane",
+  },
   margherita: {
     description: "Salsa di pomodoro San Marzano, mozzarella fior di latte, Parmigiano Reggiano, basilico, olio d'oliva",
   },
@@ -504,6 +519,11 @@ const ar: Record<string, ProductText> = {
     alt: "بيتزا آل تونو والبصل المكرمل",
     description:
       "قاعدة طماطم سان مارزانو، موتساريلا فيور دي لاتيه، تونة TAM ®، بصل مكرمل، قبار، أوريغانو",
+  },
+  melanzane: {
+    description:
+      "صلصة طماطم سان مارزانو، باذنجان، ريكوتا، موتساريلا فيور دي لاتيه، غرانا بادانو، طماطم كرزية، زعتر، زيت زيتون بكر ممتاز",
+    alt: "بيتزا ميلانزاني",
   },
   margherita: {
     description: "صلصة طماطم سان مارزانو، موتساريلا فيور دي لاتيه، بارميزان ريجيانو، ريحان، زيت زيتون",

@@ -36,6 +36,7 @@ export const SITE_TO_CAISSE: Record<string, string | string[] | null> = {
   margherita: "3",
   puttanesca: "4",
   "al-tonno": "5",
+  melanzane: null,
   diavola: "6",
   regina: "7",
   capricciosa: "8",
