@@ -1,0 +1,270 @@
+import { mkdirSync } from "node:fs";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import { DatabaseSync } from "node:sqlite";
+import { createHmac, randomBytes, scryptSync, timingSafeEqual } from "node:crypto";
+
+const CATEGORIES = ["pizze", "panuozzo", "antipasti", "dolci", "bevande", "contact"];
+
+export function dataDir() {
+  return process.env.DATA_DIR || join(process.cwd(), "data");
+}
+
+export function openDatabase() {
+  const dir = dataDir();
+  mkdirSync(dir, { recursive: true });
+  mkdirSync(join(dir, "uploads"), { recursive: true });
+  const db = new DatabaseSync(join(dir, "solo.sqlite"));
+  db.exec(`
+    PRAGMA journal_mode = WAL;
+    PRAGMA foreign_keys = ON;
+    CREATE TABLE IF NOT EXISTS meta (key TEXT PRIMARY KEY, value TEXT NOT NULL);
+    CREATE TABLE IF NOT EXISTS categories (
+      id TEXT PRIMARY KEY,
+      label TEXT NOT NULL,
+      motion TEXT NOT NULL,
+      note TEXT,
+      sort INTEGER NOT NULL
+    );
+    CREATE TABLE IF NOT EXISTS products (
+      id TEXT PRIMARY KEY,
+      category_id TEXT NOT NULL,
+      name TEXT NOT NULL,
+      description TEXT NOT NULL,
+      price INTEGER NOT NULL,
+      price_label TEXT,
+      image TEXT NOT NULL,
+      alt TEXT NOT NULL,
+      credit TEXT,
+      spicy INTEGER NOT NULL DEFAULT 0,
+      best_seller INTEGER NOT NULL DEFAULT 0,
+      frame TEXT,
+      visible INTEGER NOT NULL DEFAULT 1,
+      sort INTEGER NOT NULL
+    );
+    CREATE TABLE IF NOT EXISTS product_i18n (
+      product_id TEXT NOT NULL,
+      lang TEXT NOT NULL,
+      name TEXT,
+      description TEXT,
+      alt TEXT,
+      PRIMARY KEY (product_id, lang)
+    );
+    CREATE TABLE IF NOT EXISTS audit (
+      id INTEGER PRIMARY KEY,
+      at INTEGER NOT NULL,
+      action TEXT NOT NULL,
+      summary TEXT NOT NULL,
+      entity TEXT,
+      entity_id TEXT
+    );
+    CREATE TABLE IF NOT EXISTS sessions (
+      id TEXT PRIMARY KEY,
+      secret TEXT NOT NULL,
+      expires INTEGER NOT NULL
+    );
+    CREATE TABLE IF NOT EXISTS visits (
+      id TEXT PRIMARY KEY,
+      visitor TEXT NOT NULL,
+      started INTEGER NOT NULL,
+      last_seen INTEGER NOT NULL,
+      lang TEXT,
+      device TEXT,
+      referrer TEXT,
+      last_seq INTEGER NOT NULL DEFAULT 0
+    );
+    CREATE TABLE IF NOT EXISTS presence (
+      visit_id TEXT NOT NULL,
+      tab TEXT NOT NULL,
+      product TEXT NOT NULL,
+      seconds INTEGER NOT NULL DEFAULT 0,
+      views INTEGER NOT NULL DEFAULT 0,
+      PRIMARY KEY (visit_id, tab, product)
+    );
+  `);
+  seed(db);
+  const password = process.env.ADMIN_PASSWORD;
+  if (password) setPassword(db, password);
+  return db;
+}
+
+function seed(db) {
+  const count = db.prepare("SELECT COUNT(*) AS n FROM categories").get().n;
+  if (count > 0) return;
+  const categories = JSON.parse(readFileSync(new URL("./seed-menu.json", import.meta.url), "utf8"));
+  const insertCategory = db.prepare(
+    "INSERT INTO categories (id, label, motion, note, sort) VALUES (?, ?, ?, ?, ?)",
+  );
+  const insertProduct = db.prepare(
+    `INSERT INTO products
+      (id, category_id, name, description, price, price_label, image, alt, credit, spicy, best_seller, frame, visible, sort)
+     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 1, ?)`,
+  );
+  categories.forEach((category, index) => {
+    insertCategory.run(category.id, category.label, category.motion, category.note ?? null, index);
+    category.products.forEach((product, sort) => {
+      insertProduct.run(
+        product.id,
+        category.id,
+        product.name,
+        product.description ?? "",
+        Number(product.price) || 0,
+        product.priceLabel ?? null,
+        product.image,
+        product.alt || product.name,
+        product.credit ?? null,
+        product.spicy ? 1 : 0,
+        product.bestSeller ? 1 : 0,
+        product.frame ?? null,
+        sort,
+      );
+    });
+  });
+  record(db, "seed", "Carte initiale importée", "menu", "seed");
+}
+
+export function hasPassword(db) {
+  return Boolean(db.prepare("SELECT value FROM meta WHERE key = 'password'").get());
+}
+
+export function setPassword(db, password) {
+  db.prepare("INSERT INTO meta (key, value) VALUES ('password', ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value").run(
+    hashPassword(password),
+  );
+}
+
+export function checkPassword(db, password) {
+  const row = db.prepare("SELECT value FROM meta WHERE key = 'password'").get();
+  if (!row || typeof password !== "string") return false;
+  return verifyPassword(password, row.value);
+}
+
+function hashPassword(password) {
+  const salt = randomBytes(16);
+  const hash = scryptSync(password, salt, 32);
+  return `scrypt$${salt.toString("hex")}$${hash.toString("hex")}`;
+}
+
+function verifyPassword(password, stored) {
+  const [kind, saltHex, hashHex] = String(stored).split("$");
+  if (kind !== "scrypt" || !saltHex || !hashHex) return false;
+  const actual = scryptSync(password, Buffer.from(saltHex, "hex"), 32);
+  const expected = Buffer.from(hashHex, "hex");
+  if (actual.length !== expected.length) return false;
+  return timingSafeEqual(actual, expected);
+}
+
+export function createSession(db) {
+  const id = randomBytes(16).toString("hex");
+  const secret = randomBytes(32).toString("hex");
+  const expires = Date.now() + 14 * 24 * 3600 * 1000;
+  db.prepare("INSERT INTO sessions (id, secret, expires) VALUES (?, ?, ?)").run(id, secret, expires);
+  const mac = createHmac("sha256", secret).update(id).digest("hex");
+  return `${id}.${mac}`;
+}
+
+export function readSession(db, token) {
+  if (!token || !token.includes(".")) return null;
+  const [id, mac] = token.split(".");
+  const row = db.prepare("SELECT secret, expires FROM sessions WHERE id = ?").get(id);
+  if (!row || row.expires < Date.now()) return null;
+  const expected = createHmac("sha256", row.secret).update(id).digest("hex");
+  const a = Buffer.from(mac);
+  const b = Buffer.from(expected);
+  if (a.length !== b.length || !timingSafeEqual(a, b)) return null;
+  return id;
+}
+
+export function destroySession(db, token) {
+  const id = token?.split(".")[0];
+  if (id) db.prepare("DELETE FROM sessions WHERE id = ?").run(id);
+}
+
+export function record(db, action, summary, entity, entityId) {
+  db.prepare("INSERT INTO audit (at, action, summary, entity, entity_id) VALUES (?, ?, ?, ?, ?)").run(
+    Date.now(),
+    action,
+    summary,
+    entity ?? null,
+    entityId ?? null,
+  );
+}
+
+function productRow(row, i18n) {
+  return {
+    id: row.id,
+    name: row.name,
+    description: row.description,
+    price: row.price,
+    priceLabel: row.price_label || undefined,
+    image: row.image,
+    alt: row.alt,
+    credit: row.credit || undefined,
+    spicy: Boolean(row.spicy),
+    bestSeller: Boolean(row.best_seller),
+    frame: row.frame || undefined,
+    visible: Boolean(row.visible),
+    i18n,
+  };
+}
+
+function i18nFor(db, ids) {
+  const map = new Map();
+  if (ids.length === 0) return map;
+  const marks = ids.map(() => "?").join(",");
+  const rows = db.prepare(`SELECT product_id, lang, name, description, alt FROM product_i18n WHERE product_id IN (${marks})`).all(...ids);
+  for (const row of rows) {
+    const bag = map.get(row.product_id) || {};
+    bag[row.lang] = { name: row.name || "", description: row.description || "", alt: row.alt || "" };
+    map.set(row.product_id, bag);
+  }
+  return map;
+}
+
+export function menuPayload(db, { includeHidden }) {
+  const categories = db.prepare("SELECT * FROM categories ORDER BY sort, id").all();
+  const products = db
+    .prepare(
+      `SELECT * FROM products ${includeHidden ? "" : "WHERE visible = 1"} ORDER BY sort, name`,
+    )
+    .all();
+  const texts = i18nFor(db, products.map((product) => product.id));
+  return {
+    categories: categories.map((category) => ({
+      id: category.id,
+      label: category.label,
+      motion: category.motion,
+      note: category.note || undefined,
+      products: products.filter((product) => product.category_id === category.id).map((product) => productRow(product, texts.get(product.id) || {})),
+    })),
+  };
+}
+
+export function isCategory(id) {
+  return CATEGORIES.includes(id) && id !== "contact";
+}
+
+export function tabs() {
+  return CATEGORIES;
+}
+
+export function slugify(db, name) {
+  const base =
+    name
+      .normalize("NFD")
+      .replace(/\p{M}/gu, "")
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-|-$/g, "")
+      .slice(0, 40) || "plat";
+  let id = base;
+  let n = 2;
+  while (db.prepare("SELECT 1 FROM products WHERE id = ?").get(id)) {
+    id = `${base}-${n++}`;
+  }
+  return id;
+}
+
+export function uploadsDir() {
+  return join(dataDir(), "uploads");
+}

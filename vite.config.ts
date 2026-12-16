@@ -29,7 +29,26 @@ export default defineConfig(({ mode, command }) => {
     console.warn("\n⚠️  VITE_LACAISSE_JWT manquant : la commande en ligne ne fonctionnera pas sur le site publié.\n");
   }
   return {
-    plugins: [react(), tailwindcss(), laCaisse(env)],
+    plugins: [
+      react(),
+      tailwindcss(),
+      laCaisse(env),
+      {
+        name: "solo-office",
+        configureServer(server) {
+          server.middlewares.use(async (req, res, next) => {
+            const { officeMiddleware } = await import("./server/office.mjs");
+            officeMiddleware()(req, res, next);
+          });
+        },
+        configurePreviewServer(server) {
+          server.middlewares.use(async (req, res, next) => {
+            const { officeMiddleware } = await import("./server/office.mjs");
+            officeMiddleware()(req, res, next);
+          });
+        },
+      },
+    ],
     define: {
       // Affiche le bandeau "mode test" tant que les commandes réelles ne sont pas activées
       // En production (site publié) : toujours réel.

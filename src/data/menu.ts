@@ -12,6 +12,8 @@ export type Product = {
   alt: string;
   frame?: "hero";
   bestSeller?: boolean;
+  visible?: boolean;
+  i18n?: Partial<Record<"en" | "es" | "it" | "ar", { name: string; description: string; alt: string }>>;
 };
 
 export type CategoryId =

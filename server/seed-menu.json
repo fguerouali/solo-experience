@@ -1,0 +1,231 @@
+[
+  {
+    "id": "pizze",
+    "label": "Pizze",
+    "motion": "pizza",
+    "note": "Dips pour les croûtes — crème de truffe noire 10 MAD · pesto alla genovese 7 MAD · crème ricotta 7 MAD.",
+    "products": [
+      {
+        "id": "margherita",
+        "name": "Margherita",
+        "description": "Sauce tomate San Marzano, mozzarella fior di latte, parmigiano reggiano, basilic, huile d'olive",
+        "price": 90,
+        "image": "/media/margherita.webp?v=5",
+        "alt": "Pizza Margherita"
+      },
+      {
+        "id": "puttanesca",
+        "name": "Puttanesca",
+        "description": "Sauce tomate San Marzano, filets d'anchois, olives taggiasche, tomates cerise, câpres, ail, origan, zeste de citron",
+        "price": 95,
+        "image": "/media/puttanesca.webp?v=5",
+        "alt": "Pizza Puttanesca"
+      },
+      {
+        "id": "al-tonno",
+        "name": "Al Tonno & oignons caramélisés",
+        "description": "Base tomate San Marzano, mozzarella fior di latte, thon TAM ®, oignons caramélisés, câpres, origan",
+        "price": 100,
+        "image": "/media/al-tonno.webp?v=5",
+        "alt": "Pizza Al Tonno et oignons caramélisés"
+      },
+      {
+        "id": "melanzane",
+        "name": "Melanzane",
+        "description": "Sauce tomate San Marzano, aubergine, ricotta, mozzarella fior di latte, grana padano, tomates cerises, thym, huile d'olive extra vierge",
+        "price": 105,
+        "image": "/media/melanzane.webp?v=5",
+        "alt": "Pizza Melanzane"
+      },
+      {
+        "id": "diavola",
+        "name": "Diavola",
+        "spicy": true,
+        "description": "Sauce tomate San Marzano, mozzarella fior di latte, salami de bœuf piquant Amsellem ®, pecorino romano",
+        "price": 120,
+        "image": "/media/diavola.webp?v=5",
+        "alt": "Pizza Diavola"
+      },
+      {
+        "id": "regina",
+        "name": "Regina",
+        "description": "Sauce tomate San Marzano, mozzarella fior di latte, champignons de Paris frais, jambon de bœuf Amsellem ®, grana padano",
+        "price": 120,
+        "image": "/media/regina.webp?v=5",
+        "alt": "Pizza Regina"
+      },
+      {
+        "id": "capricciosa",
+        "name": "La Capricciosa",
+        "credit": "par feu Chef Kimo",
+        "description": "Sauce tomate San Marzano, mozzarella fior di latte, jambon de bœuf Amsellem ®, olives taggiasche, cœur d'artichaut grillé, champignons de Paris frais",
+        "price": 125,
+        "image": "/media/capricciosa.webp?v=5",
+        "alt": "Pizza La Capricciosa by feu Chef Kimo"
+      },
+      {
+        "id": "solo",
+        "name": "Solo",
+        "bestSeller": true,
+        "description": "Pesto alla genovese, mozzarella fior di latte, tomate cerise confite, stracciatella di burrata, parmigiano reggiano, amandes effilées",
+        "price": 125,
+        "image": "/media/solo.webp?v=5",
+        "alt": "Pizza Solo"
+      },
+      {
+        "id": "cinque-formaggi",
+        "name": "Cinque Formaggi",
+        "description": "Mozzarella fior di latte, ricotta, scamorza affumicata, gorgonzola, figues confites, crème de truffe, grana padano, noix concassées",
+        "price": 140,
+        "image": "/media/cinque-formaggi.webp?v=5",
+        "alt": "Pizza Cinque Formaggi"
+      },
+      {
+        "id": "pistacchio",
+        "name": "Pistacchio",
+        "description": "Pesto alla genovese, mozzarella fior di latte, jambon de bœuf, stracciatella di burrata, pistaches concassées, basilic, huile d'olive vierge extra",
+        "price": 145,
+        "image": "/media/pistacchio.webp?v=5",
+        "alt": "Pizza Pistacchio"
+      },
+      {
+        "id": "truffly",
+        "name": "La Truffly",
+        "description": "Ricotta, mozzarella fior di latte, scamorza fumée, champignons de Paris frais, stracciatella, véritables copeaux de truffe, amandes concassées, zeste de citron",
+        "price": 175,
+        "image": "/media/truffly.webp?v=5",
+        "alt": "Pizza La Truffly"
+      },
+      {
+        "id": "bresaola",
+        "name": "Bresaola",
+        "credit": "par Chef Myriam Ettahri",
+        "description": "Mozzarella fior di latte, bresaola, stracciatella di burrata, parmesan, noisettes torréfiées, roquette fraîche, zeste de citron, huile d'olive extra vierge",
+        "price": 175,
+        "image": "/media/bresaola.webp?v=5",
+        "alt": "Pizza Bresaola by Chef Myriam Ettahri"
+      }
+    ]
+  },
+  {
+    "id": "panuozzo",
+    "label": "Panuozzo",
+    "motion": "folded",
+    "note": "Servi avec chips. Menu midi : chips et boisson au choix, 89 MAD.",
+    "products": [
+      {
+        "id": "pan-bresaola",
+        "name": "Bresaola",
+        "description": "Bresaola affinée, stracciatella di burrata, roquette fraîche, tomates cerises confites, parmesan, citron",
+        "price": 115,
+        "image": "/media/pan-bresaola.webp?v=2",
+        "alt": "Panuozzo Bresaola"
+      },
+      {
+        "id": "dolce-parma",
+        "name": "Dolce Parma",
+        "description": "Jambon de bœuf, stracciatella, gorgonzola, figues confites, roquette fraîche",
+        "price": 109,
+        "image": "/media/dolce-parma.webp?v=2",
+        "alt": "Panuozzo Dolce Parma"
+      },
+      {
+        "id": "tricolore",
+        "name": "Tricolore Vege",
+        "description": "Pesto alla genovese, poivrons, aubergines, courgettes, tomates confites, stracciatella, parmesan, pistaches, roquette, huile d'olive, balsamique",
+        "price": 95,
+        "image": "/media/tricolore.webp?v=2",
+        "alt": "Panuozzo Tricolore Vege"
+      },
+      {
+        "id": "pan-tonno",
+        "name": "Tonno",
+        "description": "Thon entier, ricotta, tomates cerises confites, roquette, câpres, zeste de citron, oignons confits",
+        "price": 89,
+        "image": "/media/pan-tonno.webp?v=2",
+        "alt": "Panuozzo Tonno"
+      }
+    ]
+  },
+  {
+    "id": "antipasti",
+    "label": "Antipasti",
+    "motion": "plate",
+    "products": [
+      {
+        "id": "piccolini",
+        "name": "Piccolini",
+        "description": "Tomate cerise, Stracciatella di burrata, pesto alla genovese, parmigiano reggiano, huile d'olive",
+        "price": 65,
+        "image": "/media/piccolini.webp?v=2",
+        "alt": "Piccolini"
+      },
+      {
+        "id": "lombardia",
+        "name": "Lombardia",
+        "description": "Bresaola, roquette, stracciatella di burrata, noisette concassees, olives taggiashe, Parmigiano Reggiano",
+        "price": 85,
+        "image": "/media/lombardia.webp",
+        "alt": "Lombardia"
+      }
+    ]
+  },
+  {
+    "id": "dolci",
+    "label": "Dolci",
+    "motion": "dessert",
+    "products": [
+      {
+        "id": "tiramisu",
+        "name": "Tiramisu maison",
+        "description": "Mascarpone italien, café en grains, poudre cacao Veliche™, boudoirs, œufs pasteurisés",
+        "price": 70,
+        "image": "/media/tiramisu.webp?v=3",
+        "alt": "Tiramisu maison",
+        "frame": "hero"
+      },
+      {
+        "id": "dolce-chocolat",
+        "name": "Dolce Chocolat",
+        "credit": "par Patchi®",
+        "description": "Chocolat Patchi, amande, pistache, noisette, mixte",
+        "price": 80,
+        "image": "/media/dolce-chocolat.webp",
+        "alt": "Dolce Chocolat by Patchi"
+      },
+      {
+        "id": "gelato",
+        "name": "Gelato al pistacchio",
+        "description": "Véritable pistache, aucun arôme ajouté.",
+        "price": 70,
+        "image": "/media/gelato.webp",
+        "alt": "Gelato al pistacchio"
+      },
+      {
+        "id": "affogato",
+        "name": "Affogato",
+        "description": "Glace vanille maison avec de vraies gousses de Madagascar, espresso",
+        "price": 85,
+        "image": "/media/affogato.webp?v=3",
+        "alt": "Affogato",
+        "frame": "hero"
+      }
+    ]
+  },
+  {
+    "id": "bevande",
+    "label": "Bevande",
+    "motion": "bottle",
+    "products": [
+      {
+        "id": "boissons",
+        "name": "Soda, eau, café",
+        "description": "",
+        "price": 25,
+        "priceLabel": "25-35 dhs",
+        "image": "/media/boissons.webp",
+        "alt": "Soda, eau et café"
+      }
+    ]
+  }
+]

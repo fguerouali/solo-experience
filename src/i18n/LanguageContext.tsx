@@ -57,6 +57,15 @@ export function useLanguage() {
 }
 
 export function localizeProduct(product: Product, lang: Lang): Product {
+  const remote = lang === "fr" ? undefined : product.i18n?.[lang];
+  if (remote && (remote.name || remote.description || remote.alt)) {
+    return {
+      ...product,
+      name: remote.name || product.name,
+      description: remote.description || product.description,
+      alt: remote.alt || product.alt,
+    };
+  }
   if (lang === "fr") return product;
   const text = productCopy[lang][product.id];
   if (!text) return product;
@@ -71,10 +80,11 @@ export function localizeProduct(product: Product, lang: Lang): Product {
 
 export function localizeCategory(category: Category, lang: Lang): Category {
   const labels = copy[lang];
+  const translatedNote = category.id === "pizze" || category.id === "panuozzo" ? labels.notes[category.id] : undefined;
   return {
     ...category,
-    label: labels.categories[category.id],
-    note: category.id === "pizze" || category.id === "panuozzo" ? labels.notes[category.id] : category.note,
+    label: lang === "fr" ? category.label : labels.categories[category.id],
+    note: lang === "fr" ? category.note : translatedNote || category.note,
     products: category.products.map((product) => localizeProduct(product, lang)),
   };
 }

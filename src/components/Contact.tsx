@@ -83,6 +83,9 @@ export function Contact() {
             </div>
           </div>
         </dl>
+        <a href="#bureau" className="focus-ring mt-14 inline-block text-[11px] tracking-[0.2em] text-white/30 uppercase hover:text-white/70">
+          Bureau
+        </a>
       </section>
 
       <section className="relative min-h-[38vh] md:min-h-0">

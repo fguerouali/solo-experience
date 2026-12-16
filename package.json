@@ -7,7 +7,7 @@
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
-    "serve": "node server/index.mjs"
+    "serve": "node --experimental-strip-types server/index.mjs"
   },
   "dependencies": {
     "gsap": "^3.13.0",

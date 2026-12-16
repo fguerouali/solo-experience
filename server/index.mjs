@@ -11,6 +11,7 @@ import { readFile, stat } from "node:fs/promises";
 import { extname, join, normalize } from "node:path";
 import { fileURLToPath } from "node:url";
 import { createLaCaisseMiddleware } from "./lacaisse-proxy.mjs";
+import { handle as handleOffice } from "./office.mjs";
 
 const root = join(fileURLToPath(new URL("..", import.meta.url)), "dist");
 const types = {
@@ -31,7 +32,10 @@ const laCaisse = createLaCaisseMiddleware({
 });
 
 createServer((req, res) => {
-  laCaisse(req, res, async () => {
+  handleOffice(req, res)
+    .then((done) => {
+      if (done || res.writableEnded) return;
+      laCaisse(req, res, async () => {
     const path = normalize(decodeURIComponent(new URL(req.url || "/", "http://x").pathname)).replace(/^([.][.][/\\])+/, "");
     let file = join(root, path);
     try {
@@ -47,7 +51,15 @@ createServer((req, res) => {
       res.statusCode = 404;
       res.end("Not found");
     }
-  });
+      });
+    })
+    .catch((error) => {
+      console.error(error);
+      if (!res.headersSent) {
+        res.statusCode = 500;
+        res.end("Erreur interne");
+      }
+    });
 }).listen(Number(process.env.PORT) || 3000, () => {
   console.log(`Site servi sur http://localhost:${Number(process.env.PORT) || 3000}`);
 });

@@ -11,6 +11,7 @@ import { useLanguage } from "../i18n/LanguageContext";
 
 type CarouselProps = {
   category: Category;
+  onActive?: (productId: string) => void;
 };
 
 type Pose = {
@@ -60,7 +61,7 @@ function poseFor(shift: number, motion: MotionKind, spacing: number): Pose {
   };
 }
 
-export function Carousel({ category }: CarouselProps) {
+export function Carousel({ category, onActive }: CarouselProps) {
   const reduced = usePrefersReducedMotion();
   const { t, dir } = useLanguage();
   const PrevIcon = dir === "rtl" ? ChevronRight : ChevronLeft;
@@ -80,9 +81,13 @@ export function Carousel({ category }: CarouselProps) {
   const draggingRef = useRef(false);
   const wheelLock = useRef(false);
 
-  const product = products[index];
-  const chips = ingredientChips(product.description);
-  const longName = product.name.length > 18;
+  const product = products[index] ?? products[0];
+  const chips = ingredientChips(product?.description || "");
+
+  useEffect(() => {
+    if (product) onActive?.(product.id);
+  }, [onActive, product]);
+  const longName = (product?.name.length ?? 0) > 18;
 
   useEffect(() => {
     reducedRef.current = reduced;
@@ -147,7 +152,7 @@ export function Carousel({ category }: CarouselProps) {
       { opacity: 0, y: 22 },
       { opacity: 1, y: 0, duration: 0.62, stagger: 0.045, ease: "power3.out", overwrite: "auto" },
     );
-  }, [index, product.id, reduced]);
+  }, [index, product?.id, reduced]);
 
   useEffect(() => {
     const onResize = () => layoutRef.current(false);
@@ -158,6 +163,7 @@ export function Carousel({ category }: CarouselProps) {
   useEffect(() => {
     [-1, 0, 1].forEach((offset) => {
       const next = products[(index + offset + count) % count];
+      if (!next) return;
       const image = new Image();
       image.src = next.image;
     });
@@ -278,6 +284,8 @@ export function Carousel({ category }: CarouselProps) {
     const ry = (event.clientY - rect.top) / rect.height - 0.5;
     gsap.to(active, { x: rx * 16, y: ry * 10, duration: 0.7, ease: "power2.out", overwrite: "auto" });
   };
+
+  if (!product) return null;
 
   return (
     <section

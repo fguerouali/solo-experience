@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { navItems, type CategoryId } from "../data/menu";
 import { useLanguage } from "../i18n/LanguageContext";
+import { useLiveMenu } from "../liveMenu";
 import { languageOptions } from "../i18n/translations";
 
 type HeaderProps = {
@@ -10,6 +11,7 @@ type HeaderProps = {
 
 export function Header({ category, onChange }: HeaderProps) {
   const { lang, t, setLang } = useLanguage();
+  const live = useLiveMenu();
   const [open, setOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
   const current = languageOptions.find((item) => item.id === lang) ?? languageOptions[0];
@@ -42,6 +44,9 @@ export function Header({ category, onChange }: HeaderProps) {
     ...t.categories,
     contact: t.contact,
   };
+  if (lang === "fr") {
+    for (const item of live) labels[item.id] = item.label;
+  }
 
   return (
     <header className="fixed inset-x-0 top-0 z-40 h-20 bg-solo/80 backdrop-blur-md md:h-24">

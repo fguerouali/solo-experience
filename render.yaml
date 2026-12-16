@@ -1,6 +1,17 @@
 services:
+  # Le bureau et les statistiques tournent dans le processus Node.
+  # Un disque sur /data garde la carte et les visites après un redéploiement.
   - type: web
     name: solo-experience
-    runtime: static
+    runtime: node
     buildCommand: npm install && npm run build
-    staticPublishPath: dist
+    startCommand: npm run serve
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: DATA_DIR
+        value: /data
+    disk:
+      name: solo-office
+      mountPath: /data
+      sizeGB: 1
