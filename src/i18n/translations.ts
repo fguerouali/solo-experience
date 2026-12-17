@@ -286,7 +286,7 @@ const en: Record<string, ProductText> = {
     name: "Tricolore Veg",
     alt: "Vegetarian tricolore panuozzo",
     description:
-      "Pesto alla genovese, peppers, aubergine, courgette, confit tomatoes, stracciatella, parmesan, rocket, olive oil, balsamic",
+      "Pesto alla genovese, peppers, aubergine, courgette, confit tomatoes, stracciatella, parmesan, pistachios, rocket, olive oil, balsamic",
   },
   "pan-tonno": {
     alt: "Tuna panuozzo",
@@ -384,7 +384,7 @@ const es: Record<string, ProductText> = {
     name: "Tricolore vegetal",
     alt: "Panuozzo tricolore vegetal",
     description:
-      "Pesto alla genovese, pimientos, berenjena, calabacín, tomates confitados, stracciatella, parmesano, rúcula, aceite de oliva, balsámico",
+      "Pesto alla genovese, pimientos, berenjena, calabacín, tomates confitados, stracciatella, parmesano, pistachos, rúcula, aceite de oliva, balsámico",
   },
   "pan-tonno": {
     alt: "Panuozzo de atún",
@@ -482,7 +482,7 @@ const it: Record<string, ProductText> = {
     name: "Tricolore vegetale",
     alt: "Panuozzo tricolore vegetale",
     description:
-      "Pesto alla genovese, peperoni, melanzane, zucchine, pomodori confit, stracciatella, parmigiano, rucola, olio d'oliva, balsamico",
+      "Pesto alla genovese, peperoni, melanzane, zucchine, pomodori confit, stracciatella, parmigiano, pistacchi, rucola, olio d'oliva, balsamico",
   },
   "pan-tonno": {
     alt: "Panuozzo al tonno",
@@ -574,7 +574,7 @@ const ar: Record<string, ProductText> = {
     name: "تريكولوري نباتي",
     alt: "بانوتزو تريكولوري نباتي",
     description:
-      "بيستو ألا جينوفيزي، فلفل، باذنجان، كوسة، طماطم كونفي، ستراتشاتيلا، بارميزان، جرجير، زيت زيتون، بلسميك",
+      "بيستو ألا جينوفيزي، فلفل، باذنجان، كوسة، طماطم كونفي، ستراتشاتيلا، بارميزان، فستق، جرجير، زيت زيتون، بلسميك",
   },
   "pan-tonno": {
     alt: "بانوتزو بالتونة",
