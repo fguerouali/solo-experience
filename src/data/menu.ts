@@ -183,7 +183,7 @@ export const categories: Category[] = [
         id: "tricolore",
         name: "Tricolore Vege",
         description:
-          "Pesto alla genovese, poivrons, aubergines, courgettes, tomates confites, stracciatella, parmesan, pistaches, roquette, huile d'olive, balsamique",
+          "Pesto alla genovese, poivrons, aubergines, courgettes, tomates confites, stracciatella, parmesan, roquette, huile d'olive, balsamique",
         price: 95,
         image: `${img("tricolore")}?v=2`,
         alt: "Panuozzo Tricolore Vege",
