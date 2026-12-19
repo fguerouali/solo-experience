@@ -2,6 +2,7 @@ import { useEffect, useRef } from "react";
 
 const VISITOR_KEY = "solo-visitor";
 const VISIT_KEY = "solo-visit";
+const OFFICE_COLLECT = import.meta.env.VITE_COLLECT_URL || "https://solo-bureau.onrender.com/api/collect";
 
 function id() {
   return crypto.randomUUID().replace(/-/g, "");
@@ -47,6 +48,20 @@ function referrer() {
   }
 }
 
+function accepted(res: Response) {
+  const type = res.headers.get("content-type") || "";
+  return res.ok && (res.status === 204 || type.includes("json"));
+}
+
+async function post(url: string, body: string) {
+  return fetch(url, {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body,
+    keepalive: true,
+  });
+}
+
 type Target = { tab: string; product: string | null };
 
 /** Mesure le temps passé sur l'onglet et le plat affichés. Ne part pas vers un tiers. */
@@ -65,11 +80,12 @@ export function useVisit(target: Target, lang: string) {
     let tab = target.tab;
     let product = target.product || "";
     let stopped = false;
+    let endpoint = "/api/collect";
 
     const send = async (view: boolean) => {
       const seconds = paused ? 0 : Math.min(120, Math.max(0, Math.round((Date.now() - mark) / 1000)));
       const next = seq + 1;
-      const body = {
+      const body = JSON.stringify({
         visitor: who,
         visit: stay,
         tab,
@@ -80,16 +96,15 @@ export function useVisit(target: Target, lang: string) {
         lang: langRef.current,
         device: device(),
         referrer: referrer(),
-      };
+      });
       try {
-        const res = await fetch("/api/collect", {
-          method: "POST",
-          headers: { "content-type": "application/json" },
-          body: JSON.stringify(body),
-          keepalive: true,
-        });
-        const type = res.headers.get("content-type") || "";
-        if (res.ok && (res.status === 204 || type.includes("json"))) {
+        let res = await post(endpoint, body);
+        // Le site public est statique : /api/collect n'y enregistre rien. Le bureau, lui, garde les visites.
+        if (!accepted(res) && endpoint !== OFFICE_COLLECT) {
+          endpoint = OFFICE_COLLECT;
+          res = await post(endpoint, body);
+        }
+        if (accepted(res)) {
           seq = next;
           mark = Date.now();
           return;

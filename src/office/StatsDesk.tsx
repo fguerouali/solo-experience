@@ -18,10 +18,24 @@ export function StatsDesk() {
   const [error, setError] = useState("");
 
   useEffect(() => {
+    let stop = false;
     setStats(null);
-    officeFetch<Stats>(`/api/admin/stats?days=${days}`)
-      .then(setStats)
-      .catch((caught) => setError(caught instanceof Error ? caught.message : "Erreur"));
+    setError("");
+    const load = () => {
+      officeFetch<Stats>(`/api/admin/stats?days=${days}`)
+        .then((next) => {
+          if (!stop) setStats(next);
+        })
+        .catch((caught) => {
+          if (!stop) setError(caught instanceof Error ? caught.message : "Erreur");
+        });
+    };
+    load();
+    const timer = window.setInterval(load, 10000);
+    return () => {
+      stop = true;
+      window.clearInterval(timer);
+    };
   }, [days]);
 
   if (error) return <p className="text-red-300">{error}</p>;
@@ -35,7 +49,7 @@ export function StatsDesk() {
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <h1 className="font-display text-4xl leading-none font-semibold">Statistiques</h1>
-          <p className="mt-3 text-[14px] text-white/55">Visites et temps passé, à l’heure de Casablanca. Rien n’est envoyé à un tiers.</p>
+          <p className="mt-3 text-[14px] text-white/55">Visites de solo-pizzeria.onrender.com, à l’heure de Casablanca. Rien n’est envoyé à un tiers.</p>
         </div>
         <div className="flex gap-2">
           {[7, 30, 90].map((value) => (

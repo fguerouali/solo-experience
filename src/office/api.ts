@@ -22,6 +22,7 @@ export type DeskCategory = {
 };
 export type Stats = {
   days: number;
+  site?: string;
   timezone: string;
   visits: number;
   visitors: number;

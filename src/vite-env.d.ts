@@ -6,4 +6,5 @@ declare const __LACAISSE_TEST__: boolean;
 interface ImportMetaEnv {
   /** Clé x-jwt-token La Caisse incluse dans le site en production (voir .env.production) */
   readonly VITE_LACAISSE_JWT?: string;
+  readonly VITE_COLLECT_URL?: string;
 }

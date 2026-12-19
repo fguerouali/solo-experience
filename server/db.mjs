@@ -71,6 +71,7 @@ export function openDatabase() {
       lang TEXT,
       device TEXT,
       referrer TEXT,
+      site TEXT,
       last_seq INTEGER NOT NULL DEFAULT 0
     );
     CREATE TABLE IF NOT EXISTS presence (
@@ -82,6 +83,10 @@ export function openDatabase() {
       PRIMARY KEY (visit_id, tab, product)
     );
   `);
+  const visitColumns = db.prepare("PRAGMA table_info(visits)").all();
+  if (!visitColumns.some((column) => column.name === "site")) {
+    db.exec("ALTER TABLE visits ADD COLUMN site TEXT");
+  }
   seed(db);
   const password = process.env.ADMIN_PASSWORD;
   if (password) setPassword(db, password);

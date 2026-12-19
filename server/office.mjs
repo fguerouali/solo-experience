@@ -54,11 +54,18 @@ export async function handle(req, res) {
     send(res, 200, menuPayload(db(), { includeHidden: false }));
     return true;
   }
-  if (path === "/api/collect" && req.method === "POST") {
-    if (!sameSite(req)) return reject(res, 403, "Origine refusée");
+  if (path === "/api/collect" && (req.method === "POST" || req.method === "OPTIONS")) {
+    const origin = collectOrigin(req);
+    if (!origin) return reject(res, 403, "Origine refusée");
+    corsCollect(res, origin);
+    if (req.method === "OPTIONS") {
+      res.statusCode = 204;
+      res.end();
+      return true;
+    }
     if (!allow(req)) return reject(res, 429, "Trop de mesures");
     const body = await json(req, 4000);
-    collect(db(), body);
+    collect(db(), body, origin);
     send(res, 204);
     return true;
   }
@@ -241,12 +248,13 @@ export async function handle(req, res) {
   return reject(res, 404, "Introuvable");
 }
 
-function collect(database, body) {
+function collect(database, body, origin) {
   const visit = str(body.visit, 80);
   const visitor = str(body.visitor, 80);
   const tab = str(body.tab, 20);
   if (!/^[a-zA-Z0-9-]{8,80}$/.test(visit) || !/^[a-zA-Z0-9-]{8,80}$/.test(visitor)) return;
   if (!tabs().includes(tab)) return;
+  const site = siteOf(origin);
   const product = str(body.product, 80).replace(/[^a-z0-9-]/g, "");
   const seconds = clamp(Number(body.seconds) || 0, 0, 120);
   const seq = clamp(Number(body.seq) || 0, 0, 1_000_000);
@@ -257,8 +265,8 @@ function collect(database, body) {
   const existing = database.prepare("SELECT last_seq FROM visits WHERE id = ?").get(visit);
   if (!existing) {
     database
-      .prepare("INSERT INTO visits (id, visitor, started, last_seen, lang, device, referrer, last_seq) VALUES (?, ?, ?, ?, ?, ?, ?, 0)")
-      .run(visit, visitor, now, now, lang, device, referrer);
+      .prepare("INSERT INTO visits (id, visitor, started, last_seen, lang, device, referrer, site, last_seq) VALUES (?, ?, ?, ?, ?, ?, ?, ?, 0)")
+      .run(visit, visitor, now, now, lang, device, referrer, site);
   }
   const row = database.prepare("SELECT last_seq FROM visits WHERE id = ?").get(visit);
   if (seq <= row.last_seq) return;
@@ -275,54 +283,57 @@ function collect(database, body) {
 function stats(database, days) {
   const since = Date.now() - days * 24 * 3600 * 1000;
   const shift = "+1 hour";
-  const visits = database.prepare("SELECT COUNT(*) AS n FROM visits WHERE started >= ?").get(since).n;
-  const visitors = database.prepare("SELECT COUNT(DISTINCT visitor) AS n FROM visits WHERE started >= ?").get(since).n;
+  // Les chiffres suivent la carte publique. Les ouvertures du bureau lui-même ne comptent pas.
+  const site = process.env.STATS_SITE || "solo-pizzeria.onrender.com";
+  const visits = database.prepare("SELECT COUNT(*) AS n FROM visits WHERE started >= ? AND site = ?").get(since, site).n;
+  const visitors = database.prepare("SELECT COUNT(DISTINCT visitor) AS n FROM visits WHERE started >= ? AND site = ?").get(since, site).n;
   const time = database
     .prepare(
-      `SELECT COALESCE(SUM(p.seconds), 0) AS n FROM presence p JOIN visits v ON v.id = p.visit_id WHERE v.started >= ?`,
+      `SELECT COALESCE(SUM(p.seconds), 0) AS n FROM presence p JOIN visits v ON v.id = p.visit_id WHERE v.started >= ? AND v.site = ?`,
     )
-    .get(since).n;
+    .get(since, site).n;
   const tabRows = database
     .prepare(
       `SELECT p.tab AS id, COALESCE(SUM(p.seconds), 0) AS seconds, COALESCE(SUM(p.views), 0) AS views
        FROM presence p JOIN visits v ON v.id = p.visit_id
-       WHERE v.started >= ? GROUP BY p.tab`,
+       WHERE v.started >= ? AND v.site = ? GROUP BY p.tab`,
     )
-    .all(since);
+    .all(since, site);
   const productRows = database
     .prepare(
       `SELECT p.product AS id, p.tab AS tab, COALESCE(SUM(p.seconds), 0) AS seconds, COALESCE(SUM(p.views), 0) AS views
        FROM presence p JOIN visits v ON v.id = p.visit_id
-       WHERE v.started >= ? AND p.product != '' GROUP BY p.product ORDER BY views DESC, seconds DESC LIMIT 12`,
+       WHERE v.started >= ? AND v.site = ? AND p.product != '' GROUP BY p.product ORDER BY views DESC, seconds DESC LIMIT 12`,
     )
-    .all(since);
+    .all(since, site);
   const names = new Map(database.prepare("SELECT id, name FROM products").all().map((row) => [row.id, row.name]));
   const byDay = database
     .prepare(
       `SELECT strftime('%Y-%m-%d', started / 1000, 'unixepoch', ?) AS day, COUNT(*) AS visits
-       FROM visits WHERE started >= ? GROUP BY day ORDER BY day`,
+       FROM visits WHERE started >= ? AND site = ? GROUP BY day ORDER BY day`,
     )
-    .all(shift, since);
+    .all(shift, since, site);
   const byHour = database
     .prepare(
       `SELECT CAST(strftime('%H', started / 1000, 'unixepoch', ?) AS INTEGER) AS hour, COUNT(*) AS visits
-       FROM visits WHERE started >= ? GROUP BY hour ORDER BY hour`,
+       FROM visits WHERE started >= ? AND site = ? GROUP BY hour ORDER BY hour`,
     )
-    .all(shift, since);
+    .all(shift, since, site);
   const devices = database
-    .prepare("SELECT COALESCE(device, 'desktop') AS device, COUNT(*) AS visits FROM visits WHERE started >= ? GROUP BY device")
-    .all(since);
+    .prepare("SELECT COALESCE(device, 'desktop') AS device, COUNT(*) AS visits FROM visits WHERE started >= ? AND site = ? GROUP BY device")
+    .all(since, site);
   const languages = database
-    .prepare("SELECT COALESCE(lang, 'fr') AS lang, COUNT(*) AS visits FROM visits WHERE started >= ? GROUP BY lang ORDER BY visits DESC")
-    .all(since);
+    .prepare("SELECT COALESCE(lang, 'fr') AS lang, COUNT(*) AS visits FROM visits WHERE started >= ? AND site = ? GROUP BY lang ORDER BY visits DESC")
+    .all(since, site);
   const referrers = database
     .prepare(
       `SELECT referrer, COUNT(*) AS visits FROM visits
-       WHERE started >= ? AND referrer != '' GROUP BY referrer ORDER BY visits DESC LIMIT 8`,
+       WHERE started >= ? AND site = ? AND referrer != '' GROUP BY referrer ORDER BY visits DESC LIMIT 8`,
     )
-    .all(since);
+    .all(since, site);
   return {
     days,
+    site,
     timezone: "Africa/Casablanca",
     visits,
     visitors,
@@ -421,6 +432,41 @@ function sameSite(req) {
   } catch {
     return false;
   }
+}
+
+const PUBLIC_SITE = "https://solo-pizzeria.onrender.com";
+
+function collectOrigin(req) {
+  const origin = req.headers.origin;
+  if (origin === PUBLIC_SITE || localOrigin(origin)) return origin;
+  if (sameSite(req)) return origin || `https://${req.headers.host || "local"}`;
+  return "";
+}
+
+function localOrigin(origin) {
+  if (!origin) return false;
+  try {
+    const host = new URL(origin).hostname;
+    return host === "localhost" || host === "127.0.0.1";
+  } catch {
+    return false;
+  }
+}
+
+function siteOf(origin) {
+  try {
+    return new URL(origin).hostname.replace(/^www\./, "");
+  } catch {
+    return "";
+  }
+}
+
+function corsCollect(res, origin) {
+  if (origin !== PUBLIC_SITE && !localOrigin(origin)) return;
+  res.setHeader("access-control-allow-origin", origin);
+  res.setHeader("access-control-allow-methods", "POST, OPTIONS");
+  res.setHeader("access-control-allow-headers", "content-type");
+  res.setHeader("vary", "Origin");
 }
 
 function allow(req) {
