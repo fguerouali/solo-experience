@@ -329,7 +329,13 @@ export function Carousel({ category, onActive }: CarouselProps) {
               </span>
             </>
           ) : null}
+          {product.soldOut ? <span className="sr-only">, {t.soldOut}</span> : null}
         </h1>
+        {product.soldOut ? (
+          <p data-reveal className="sold-out-label mt-4">
+            <span>{t.soldOut}</span>
+          </p>
+        ) : null}
         {product.credit ? (
           <p data-reveal className="mt-3 text-sm text-white/55">
             {product.credit}
@@ -355,7 +361,7 @@ export function Carousel({ category, onActive }: CarouselProps) {
             ref={(node) => {
               slidesRef.current[slideIndex] = node;
             }}
-            className="slide"
+            className={`slide${item.soldOut ? " is-sold-out" : ""}`}
           >
             <div className="parallax">
               <img
@@ -373,6 +379,11 @@ export function Carousel({ category, onActive }: CarouselProps) {
                 }
                 onLoad={() => layoutRef.current(false)}
               />
+              {item.soldOut ? (
+                <span className="sold-out-mark" aria-hidden="true">
+                  {t.soldOut}
+                </span>
+              ) : null}
             </div>
           </div>
         ))}
@@ -399,7 +410,7 @@ export function Carousel({ category, onActive }: CarouselProps) {
           </ul>
         ) : null}
 
-        <p data-reveal className="font-display mt-5 text-[2rem] leading-none text-white md:mt-8">
+        <p data-reveal className={`font-display mt-5 text-[2rem] leading-none md:mt-8 ${product.soldOut ? "text-white/45" : "text-white"}`}>
           {product.priceLabel ? (
             <>
               {product.priceLabel.split(" ")[0]}

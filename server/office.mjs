@@ -145,8 +145,8 @@ export async function handle(req, res) {
     db()
       .prepare(
         `INSERT INTO products
-          (id, category_id, name, description, price, price_label, image, alt, credit, spicy, best_seller, frame, visible, sort)
-         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, NULL, ?, ?)`,
+          (id, category_id, name, description, price, price_label, image, alt, credit, spicy, best_seller, sold_out, frame, visible, sort)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, NULL, ?, ?)`,
       )
       .run(
         id,
@@ -160,6 +160,7 @@ export async function handle(req, res) {
         clean(body.credit, 80) || null,
         body.spicy ? 1 : 0,
         body.bestSeller ? 1 : 0,
+        body.soldOut ? 1 : 0,
         body.visible === false ? 0 : 1,
         sort,
       );
@@ -181,7 +182,7 @@ export async function handle(req, res) {
     db()
       .prepare(
         `UPDATE products SET category_id = ?, name = ?, description = ?, price = ?, price_label = ?, alt = ?, credit = ?,
-         spicy = ?, best_seller = ?, visible = ? WHERE id = ?`,
+         spicy = ?, best_seller = ?, sold_out = ?, visible = ? WHERE id = ?`,
       )
       .run(
         categoryId,
@@ -193,6 +194,7 @@ export async function handle(req, res) {
         body.credit == null ? current.credit : clean(body.credit, 80) || null,
         body.spicy == null ? current.spicy : body.spicy ? 1 : 0,
         body.bestSeller == null ? current.best_seller : body.bestSeller ? 1 : 0,
+        body.soldOut == null ? current.sold_out : body.soldOut ? 1 : 0,
         body.visible == null ? current.visible : body.visible ? 1 : 0,
         id,
       );
@@ -202,6 +204,9 @@ export async function handle(req, res) {
     if (name !== current.name) changes.push(`nom « ${name} »`);
     if ((body.visible == null ? current.visible : body.visible ? 1 : 0) !== current.visible) {
       changes.push(body.visible ? "remis sur la carte" : "retiré de la carte");
+    }
+    if ((body.soldOut == null ? current.sold_out : body.soldOut ? 1 : 0) !== current.sold_out) {
+      changes.push(body.soldOut ? "passé en rupture" : "de nouveau disponible");
     }
     record(db(), "update", `${current.name}${changes.length ? " : " + changes.join(", ") : " mis à jour"}`, "product", id);
     send(res, 200, menuPayload(db(), { includeHidden: true }));

@@ -38,6 +38,7 @@ export function openDatabase() {
       credit TEXT,
       spicy INTEGER NOT NULL DEFAULT 0,
       best_seller INTEGER NOT NULL DEFAULT 0,
+      sold_out INTEGER NOT NULL DEFAULT 0,
       frame TEXT,
       visible INTEGER NOT NULL DEFAULT 1,
       sort INTEGER NOT NULL
@@ -87,6 +88,11 @@ export function openDatabase() {
   if (!visitColumns.some((column) => column.name === "site")) {
     db.exec("ALTER TABLE visits ADD COLUMN site TEXT");
   }
+  const productColumns = db.prepare("PRAGMA table_info(products)").all();
+  if (!productColumns.some((column) => column.name === "sold_out")) {
+    db.exec("ALTER TABLE products ADD COLUMN sold_out INTEGER NOT NULL DEFAULT 0");
+    db.prepare("UPDATE products SET sold_out = 1 WHERE id = 'dolce-chocolat'").run();
+  }
   seed(db);
   db.prepare("UPDATE products SET image = ? WHERE id = 'margherita' AND image LIKE '/media/margherita.webp%'").run("/media/margherita.webp?v=7");
   db.prepare("UPDATE products SET image = ? WHERE id = 'puttanesca' AND image LIKE '/media/puttanesca.webp%'").run("/media/puttanesca.webp?v=6");
@@ -105,8 +111,8 @@ function seed(db) {
   );
   const insertProduct = db.prepare(
     `INSERT INTO products
-      (id, category_id, name, description, price, price_label, image, alt, credit, spicy, best_seller, frame, visible, sort)
-     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 1, ?)`,
+      (id, category_id, name, description, price, price_label, image, alt, credit, spicy, best_seller, sold_out, frame, visible, sort)
+     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 1, ?)`,
   );
   categories.forEach((category, index) => {
     insertCategory.run(category.id, category.label, category.motion, category.note ?? null, index);
@@ -123,6 +129,7 @@ function seed(db) {
         product.credit ?? null,
         product.spicy ? 1 : 0,
         product.bestSeller ? 1 : 0,
+        product.soldOut ? 1 : 0,
         product.frame ?? null,
         sort,
       );
@@ -210,6 +217,7 @@ function productRow(row, i18n) {
     credit: row.credit || undefined,
     spicy: Boolean(row.spicy),
     bestSeller: Boolean(row.best_seller),
+    soldOut: Boolean(row.sold_out),
     frame: row.frame || undefined,
     visible: Boolean(row.visible),
     i18n,

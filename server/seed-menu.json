@@ -191,7 +191,8 @@
         "description": "Chocolat Patchi, amande, pistache, noisette, mixte",
         "price": 80,
         "image": "/media/dolce-chocolat.webp",
-        "alt": "Dolce Chocolat by Patchi"
+        "alt": "Dolce Chocolat by Patchi",
+        "soldOut": true
       },
       {
         "id": "gelato",

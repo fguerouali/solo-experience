@@ -57,7 +57,7 @@ export function MenuDesk() {
         <ProductForm
           title="Nouveau plat"
           categoryId={category.id}
-          initial={{ ...empty, price: "", visible: true, spicy: false, bestSeller: false, credit: "", priceLabel: "", image: "" }}
+          initial={{ ...empty, price: "", visible: true, spicy: false, bestSeller: false, soldOut: false, credit: "", priceLabel: "", image: "" }}
           onClose={() => setCreating(false)}
           onSaved={(next) => { setCategories(next); setCreating(false); }}
         />
@@ -72,6 +72,7 @@ export function MenuDesk() {
                 <p className="truncate text-[16px]">
                   {product.name}
                   {product.visible === false ? <span className="ms-2 text-[11px] tracking-[0.14em] text-white/40 uppercase">masqué</span> : null}
+                  {product.soldOut ? <span className="ms-2 text-[11px] tracking-[0.14em] text-white/40 uppercase">en rupture</span> : null}
                 </p>
                 <p className="text-[13px] text-white/45">{product.priceLabel || `${product.price} MAD`}</p>
               </div>
@@ -162,6 +163,7 @@ function ProductForm({
   const [visible, setVisible] = useState(initial.visible !== false);
   const [spicy, setSpicy] = useState(Boolean(initial.spicy));
   const [bestSeller, setBestSeller] = useState(Boolean(initial.bestSeller));
+  const [soldOut, setSoldOut] = useState(Boolean(initial.soldOut));
   const [i18n, setI18n] = useState(initial.i18n || {});
   const [error, setError] = useState("");
   const [pending, setPending] = useState(false);
@@ -182,7 +184,7 @@ function ProductForm({
     setPending(true);
     setError("");
     try {
-      const body = { categoryId, name, description, price: Number(price), priceLabel, alt, credit, visible, spicy, bestSeller, i18n };
+      const body = { categoryId, name, description, price: Number(price), priceLabel, alt, credit, visible, spicy, bestSeller, soldOut, i18n };
       const path = productId ? `/api/admin/products/${productId}` : "/api/admin/products";
       const data = await officeFetch<{ categories: DeskCategory[] }>(path, { method: productId ? "PATCH" : "POST", body: JSON.stringify(body) });
       onSaved(data.categories);
@@ -246,6 +248,7 @@ function ProductForm({
           <Check label="Visible sur la carte" checked={visible} onChange={setVisible} />
           <Check label="Piquant" checked={spicy} onChange={setSpicy} />
           <Check label="Signature" checked={bestSeller} onChange={setBestSeller} />
+          <Check label="En rupture" checked={soldOut} onChange={setSoldOut} />
         </div>
       ) : null}
       {productId ? (
