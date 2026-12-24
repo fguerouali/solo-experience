@@ -84,7 +84,7 @@ export const categories: Category[] = [
         description:
           "Sauce tomate San Marzano, mozzarella fior di latte, salami de bœuf piquant Amsellem ®, pecorino romano",
         price: 120,
-        image: `${img("diavola")}?v=5`,
+        image: `${img("diavola")}?v=6`,
         alt: "Pizza Diavola",
       },
       {
