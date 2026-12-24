@@ -47,7 +47,7 @@ export const categories: Category[] = [
         description:
           "Sauce tomate San Marzano, mozzarella fior di latte, parmigiano reggiano, basilic, huile d'olive",
         price: 90,
-        image: `${img("margherita")}?v=5`,
+        image: `${img("margherita")}?v=6`,
         alt: "Pizza Margherita",
       },
       {

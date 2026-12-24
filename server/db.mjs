@@ -88,6 +88,7 @@ export function openDatabase() {
     db.exec("ALTER TABLE visits ADD COLUMN site TEXT");
   }
   seed(db);
+  db.prepare("UPDATE products SET image = ? WHERE id = 'margherita' AND image LIKE '/media/margherita.webp%'").run("/media/margherita.webp?v=6");
   const password = process.env.ADMIN_PASSWORD;
   if (password) setPassword(db, password);
   return db;
