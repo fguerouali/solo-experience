@@ -248,6 +248,15 @@ export async function handle(req, res) {
   return reject(res, 404, "Introuvable");
 }
 
+function hoursFor(rows, match) {
+  const hours = Array.from({ length: 24 }, (_, hour) => ({ hour, visits: 0 }));
+  for (const row of rows) {
+    if (!match(row.dow)) continue;
+    hours[row.hour].visits += row.visits;
+  }
+  return hours;
+}
+
 function collect(database, body, origin) {
   const visit = str(body.visit, 80);
   const visitor = str(body.visitor, 80);
@@ -319,6 +328,20 @@ function stats(database, days) {
        FROM visits WHERE started >= ? AND site = ? GROUP BY hour ORDER BY hour`,
     )
     .all(shift, since, site);
+  const hourRows = database
+    .prepare(
+      `SELECT CAST(strftime('%w', started / 1000, 'unixepoch', ?) AS INTEGER) AS dow,
+              CAST(strftime('%H', started / 1000, 'unixepoch', ?) AS INTEGER) AS hour,
+              COUNT(*) AS visits
+       FROM visits WHERE started >= ? AND site = ? GROUP BY dow, hour`,
+    )
+    .all(shift, shift, since, site);
+  const byHourSplit = {
+    semaine: hoursFor(hourRows, (dow) => dow >= 1 && dow <= 4),
+    vendredi: hoursFor(hourRows, (dow) => dow === 5),
+    samedi: hoursFor(hourRows, (dow) => dow === 6),
+    dimanche: hoursFor(hourRows, (dow) => dow === 0),
+  };
   const devices = database
     .prepare("SELECT COALESCE(device, 'desktop') AS device, COUNT(*) AS visits FROM visits WHERE started >= ? AND site = ? GROUP BY device")
     .all(since, site);
@@ -346,6 +369,7 @@ function stats(database, days) {
     products: productRows.map((row) => ({ ...row, name: names.get(row.id) || row.id })),
     byDay,
     byHour,
+    byHourSplit,
     devices,
     languages,
     referrers,

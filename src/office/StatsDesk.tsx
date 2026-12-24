@@ -42,7 +42,13 @@ export function StatsDesk() {
   if (!stats) return <p className="text-white/50">Calcul des visites…</p>;
   const maxTab = Math.max(1, ...stats.tabs.map((tab) => tab.seconds));
   const maxDay = Math.max(1, ...stats.byDay.map((day) => day.visits));
-  const maxHour = Math.max(1, ...stats.byHour.map((hour) => hour.visits));
+  const hourGroups = [
+    { id: "semaine", label: "Semaine", note: "Lundi à jeudi", rows: stats.byHourSplit?.semaine || [] },
+    { id: "vendredi", label: "Vendredi", note: "", rows: stats.byHourSplit?.vendredi || [] },
+    { id: "samedi", label: "Samedi", note: "", rows: stats.byHourSplit?.samedi || [] },
+    { id: "dimanche", label: "Dimanche", note: "", rows: stats.byHourSplit?.dimanche || [] },
+  ];
+  const maxHour = Math.max(1, ...hourGroups.flatMap((group) => group.rows.map((hour) => hour.visits)));
 
   return (
     <section>
@@ -105,18 +111,30 @@ export function StatsDesk() {
       )}
 
       <h2 className="font-display mt-10 text-2xl">Heure d’arrivée</h2>
-      <ul className="mt-4 grid grid-cols-12 gap-1">
-        {Array.from({ length: 24 }, (_, hour) => {
-          const row = stats.byHour.find((item) => item.hour === hour);
-          const visits = row?.visits || 0;
+      <div className="mt-4 space-y-8">
+        {hourGroups.map((group) => {
+          const total = group.rows.reduce((sum, row) => sum + row.visits, 0);
           return (
-            <li key={hour} className="text-center">
-              <span className="mx-auto block w-full rounded-full bg-ink" style={{ height: `${Math.max(visits ? 6 : 2, (visits / maxHour) * 48)}px`, opacity: visits ? 1 : 0.2 }} />
-              <span className="mt-1 block text-[10px] text-white/35">{hour}</span>
-            </li>
+            <div key={group.id}>
+              <div className="flex items-baseline justify-between gap-3">
+                <h3 className="text-[15px]">{group.label}{group.note ? <span className="ml-2 text-[12px] text-white/40">{group.note}</span> : null}</h3>
+                <span className="text-[13px] text-white/45 tabular-nums">{total} visite{total > 1 ? "s" : ""}</span>
+              </div>
+              <ul className="mt-3 grid grid-cols-12 gap-1">
+                {Array.from({ length: 24 }, (_, hour) => {
+                  const visits = group.rows.find((item) => item.hour === hour)?.visits || 0;
+                  return (
+                    <li key={hour} className="text-center" title={`${group.label} ${hour} h : ${visits}`}>
+                      <span className="mx-auto block w-full rounded-full bg-ink" style={{ height: `${Math.max(visits ? 6 : 2, (visits / maxHour) * 48)}px`, opacity: visits ? 1 : 0.2 }} />
+                      <span className="mt-1 block text-[10px] text-white/35">{hour}</span>
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
           );
         })}
-      </ul>
+      </div>
 
       <div className="mt-10 grid gap-8 md:grid-cols-3">
         <Split title="Appareil" rows={stats.devices.map((row) => [DEVICES[row.device] || row.device, row.visits])} />

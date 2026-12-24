@@ -32,6 +32,12 @@ export type Stats = {
   products: { id: string; tab: string; name: string; seconds: number; views: number }[];
   byDay: { day: string; visits: number }[];
   byHour: { hour: number; visits: number }[];
+  byHourSplit?: {
+    semaine: { hour: number; visits: number }[];
+    vendredi: { hour: number; visits: number }[];
+    samedi: { hour: number; visits: number }[];
+    dimanche: { hour: number; visits: number }[];
+  };
   devices: { device: string; visits: number }[];
   languages: { lang: string; visits: number }[];
   referrers: { referrer: string; visits: number }[];
