@@ -89,6 +89,7 @@ export function openDatabase() {
   }
   seed(db);
   db.prepare("UPDATE products SET image = ? WHERE id = 'margherita' AND image LIKE '/media/margherita.webp%'").run("/media/margherita.webp?v=7");
+  db.prepare("UPDATE products SET image = ? WHERE id = 'puttanesca' AND image LIKE '/media/puttanesca.webp%'").run("/media/puttanesca.webp?v=6");
   const password = process.env.ADMIN_PASSWORD;
   if (password) setPassword(db, password);
   return db;
