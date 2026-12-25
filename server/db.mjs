@@ -97,9 +97,40 @@ export function openDatabase() {
   db.prepare("UPDATE products SET image = ? WHERE id = 'margherita' AND image LIKE '/media/margherita.webp%'").run("/media/margherita.webp?v=7");
   db.prepare("UPDATE products SET image = ? WHERE id = 'puttanesca' AND image LIKE '/media/puttanesca.webp%'").run("/media/puttanesca.webp?v=6");
   db.prepare("UPDATE products SET image = ? WHERE id = 'diavola' AND image LIKE '/media/diavola.webp%'").run("/media/diavola.webp?v=6");
+  syncGelati(db);
   const password = process.env.ADMIN_PASSWORD;
   if (password) setPassword(db, password);
   return db;
+}
+
+function syncGelati(db) {
+  const pistachio = db.prepare("SELECT description, credit FROM products WHERE id = 'gelato'").get();
+  if (pistachio && pistachio.description === "Véritable pistache, aucun arôme ajouté.") {
+    db.prepare("UPDATE products SET description = ?, credit = ?, alt = ? WHERE id = 'gelato'").run(
+      "Véritable pistache, 0 arôme artificiel, très léger sucre",
+      "Fait maison",
+      "Gelato al pistacchio fait maison",
+    );
+  }
+  if (db.prepare("SELECT 1 FROM products WHERE id = 'gelato-vaniglia'").get()) return;
+  const neighbor = db.prepare("SELECT category_id, sort FROM products WHERE id = 'gelato'").get();
+  if (!neighbor) return;
+  db.prepare("UPDATE products SET sort = sort + 1 WHERE category_id = ? AND sort > ?").run(neighbor.category_id, neighbor.sort);
+  db.prepare(
+    `INSERT INTO products
+      (id, category_id, name, description, price, price_label, image, alt, credit, spicy, best_seller, sold_out, frame, visible, sort)
+     VALUES (?, ?, ?, ?, ?, NULL, ?, ?, ?, 0, 0, 0, NULL, 1, ?)`,
+  ).run(
+    "gelato-vaniglia",
+    neighbor.category_id,
+    "Gelato alla vaniglia",
+    "Véritable gousse de vanille de Madagascar, 0 arôme artificiel, très léger sucre",
+    70,
+    "/media/gelato-vaniglia.webp",
+    "Gelato alla vaniglia fait maison",
+    "Fait maison",
+    neighbor.sort + 1,
+  );
 }
 
 function seed(db) {

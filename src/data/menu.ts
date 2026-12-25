@@ -253,10 +253,20 @@ export const categories: Category[] = [
       {
         id: "gelato",
         name: "Gelato al pistacchio",
-        description: "Véritable pistache, aucun arôme ajouté.",
+        credit: "Fait maison",
+        description: "Véritable pistache, 0 arôme artificiel, très léger sucre",
         price: 70,
         image: img("gelato"),
-        alt: "Gelato al pistacchio",
+        alt: "Gelato al pistacchio fait maison",
+      },
+      {
+        id: "gelato-vaniglia",
+        name: "Gelato alla vaniglia",
+        credit: "Fait maison",
+        description: "Véritable gousse de vanille de Madagascar, 0 arôme artificiel, très léger sucre",
+        price: 70,
+        image: img("gelato-vaniglia"),
+        alt: "Gelato alla vaniglia fait maison",
       },
       {
         id: "affogato",

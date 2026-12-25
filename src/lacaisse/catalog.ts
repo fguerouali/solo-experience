@@ -54,6 +54,7 @@ export const SITE_TO_CAISSE: Record<string, string | string[] | null> = {
   tiramisu: "14",
   "dolce-chocolat": "15",
   gelato: null,
+  "gelato-vaniglia": null,
   affogato: null,
   boissons: ["21", "22", "25", "23", "24"],
 };
