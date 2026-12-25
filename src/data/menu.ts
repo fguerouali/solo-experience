@@ -12,6 +12,7 @@ export type Product = {
   alt: string;
   frame?: "hero";
   bestSeller?: boolean;
+  soldOut?: boolean;
   visible?: boolean;
   i18n?: Partial<Record<"en" | "es" | "it" | "ar", { name: string; description: string; alt: string }>>;
 };
@@ -247,6 +248,7 @@ export const categories: Category[] = [
         price: 80,
         image: img("dolce-chocolat"),
         alt: "Dolce Chocolat by Patchi",
+        soldOut: true,
       },
       {
         id: "gelato",

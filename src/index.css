@@ -151,6 +151,69 @@ html[lang="ar"] .font-display {
   mask-image: radial-gradient(circle closest-side, #000 90%, transparent 100%);
 }
 
+.parallax {
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+
+.slide.is-sold-out img {
+  filter: grayscale(0.78) brightness(0.58) contrast(0.96);
+}
+
+.sold-out-mark {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7em;
+  transform: translate(-50%, -50%);
+  padding: 0.55em 1.05em;
+  border: 1px solid rgba(245, 243, 239, 0.42);
+  border-radius: 999px;
+  background: rgba(10, 10, 10, 0.42);
+  color: rgba(245, 243, 239, 0.92);
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  pointer-events: none;
+  backdrop-filter: blur(8px);
+}
+
+.sold-out-mark::before,
+.sold-out-mark::after {
+  content: "";
+  width: 18px;
+  height: 1px;
+  background: rgba(245, 243, 239, 0.45);
+}
+
+.sold-out-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: rgba(245, 243, 239, 0.88);
+  font-size: 12px;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+}
+
+.sold-out-label::before,
+.sold-out-label::after {
+  content: "";
+  width: 22px;
+  height: 1px;
+  background: rgba(245, 243, 239, 0.42);
+}
+
+html[dir="rtl"] .sold-out-mark,
+html[dir="rtl"] .sold-out-label {
+  letter-spacing: 0.08em;
+}
+
 @media (min-width: 900px) {
   .layout {
     grid-template-columns: minmax(320px, 42%) 1fr;

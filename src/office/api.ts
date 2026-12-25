@@ -10,6 +10,7 @@ export type DeskProduct = {
   credit?: string;
   spicy?: boolean;
   bestSeller?: boolean;
+  soldOut?: boolean;
   visible?: boolean;
   i18n?: Partial<Record<"en" | "es" | "it" | "ar", DeskText>>;
 };
