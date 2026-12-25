@@ -112,7 +112,12 @@ function syncGelati(db) {
       "Gelato al pistacchio fait maison",
     );
   }
-  if (db.prepare("SELECT 1 FROM products WHERE id = 'gelato-vaniglia'").get()) return;
+  if (db.prepare("SELECT 1 FROM products WHERE id = 'gelato-vaniglia'").get()) {
+    db.prepare("UPDATE products SET image = ? WHERE id = 'gelato-vaniglia' AND image LIKE '/media/gelato-vaniglia.webp%'").run(
+      "/media/gelato-vaniglia.webp?v=2",
+    );
+    return;
+  }
   const neighbor = db.prepare("SELECT category_id, sort FROM products WHERE id = 'gelato'").get();
   if (!neighbor) return;
   db.prepare("UPDATE products SET sort = sort + 1 WHERE category_id = ? AND sort > ?").run(neighbor.category_id, neighbor.sort);
@@ -126,7 +131,7 @@ function syncGelati(db) {
     "Gelato alla vaniglia",
     "Véritable gousse de vanille de Madagascar, 0 arôme artificiel, très léger sucre",
     70,
-    "/media/gelato-vaniglia.webp",
+    "/media/gelato-vaniglia.webp?v=2",
     "Gelato alla vaniglia fait maison",
     "Fait maison",
     neighbor.sort + 1,
