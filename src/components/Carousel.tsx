@@ -42,20 +42,17 @@ function CrustDips({
 }) {
   return (
     <div data-reveal className={className}>
-      <p className="text-[11px] tracking-[0.22em] text-white/70 uppercase">{label}</p>
-      <ul className="mt-2 flex flex-wrap gap-1.5" aria-label={label}>
-        {crustDips.map((dip) => (
-          <li
-            key={dip.id}
-            className="rounded-full border border-white/30 bg-white/[0.06] px-2 py-1 text-[11px] text-white"
-          >
+      <p className="text-[11px] tracking-[0.22em] text-white/45 uppercase">{label}</p>
+      <p className="mt-1 text-[13px] leading-snug text-white/80">
+        {crustDips.map((dip, index) => (
+          <span key={dip.id} className="whitespace-nowrap">
+            {index > 0 ? <span className="mx-1.5 text-white/30">·</span> : null}
             {names[dip.id]}
-            <span className="ms-1.5 tabular-nums text-white/80">
-              {dip.price} {currency}
-            </span>
-          </li>
+            <span className="ms-1 tabular-nums text-white/55">{dip.price}</span>
+          </span>
         ))}
-      </ul>
+        <span className="ms-1.5 text-white/45">{currency}</span>
+      </p>
     </div>
   );
 }
@@ -405,7 +402,7 @@ export function Carousel({ category, onActive }: CarouselProps) {
             {product.credit}
           </p>
         ) : null}
-        {category.id === "pizze" && !shortPhone ? (
+        {category.id === "pizze" ? (
           <CrustDips className="mt-3" label={t.crustDips} names={t.dips} currency={t.currency} />
         ) : null}
       </div>
@@ -463,12 +460,6 @@ export function Carousel({ category, onActive }: CarouselProps) {
         <p data-reveal className="sr-only">
           {product.description || product.alt}
         </p>
-
-        {category.id === "pizze" && shortPhone ? (
-          <div className="mb-3">
-            <CrustDips label={t.crustDips} names={t.dips} currency={t.currency} />
-          </div>
-        ) : null}
 
         {chips.length > 0 ? (
           <ul data-reveal className="flex flex-wrap gap-2">
