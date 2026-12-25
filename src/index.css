@@ -93,6 +93,10 @@ html[lang="ar"] .font-display {
   overflow-y: auto;
 }
 
+.layout.is-pizze .meta-block {
+  max-height: 42vh;
+}
+
 .stage {
   grid-area: stage;
   perspective: 1400px;
@@ -215,9 +219,13 @@ html[dir="rtl"] .sold-out-label {
 }
 
 @media (max-width: 899px) and (max-height: 719px) {
+  .layout.is-pizze .meta-block {
+    max-height: 48vh;
+  }
+
   .layout.is-pizze .slide img.pizza-mask {
-    width: min(74vw, 32vh, 260px);
-    height: min(74vw, 32vh, 260px);
+    width: min(70vw, 28vh, 230px);
+    height: min(70vw, 28vh, 230px);
   }
 }
 
@@ -239,6 +247,10 @@ html[dir="rtl"] .sold-out-label {
   .meta-block {
     align-self: start;
     max-height: 42vh;
+  }
+
+  .layout.is-pizze .meta-block {
+    max-height: 48vh;
   }
 
   .slide {

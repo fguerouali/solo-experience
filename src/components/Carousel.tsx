@@ -139,8 +139,7 @@ export function Carousel({ category, onActive }: CarouselProps) {
       if (!stage) return;
       const mobile = window.innerWidth < 900;
       if (mobile && category.motion === "pizza" && !shortPhone) {
-        // The slide sits at 46% of the stage, so the pizza must stay inside that box
-        // and clear the crust-dip row sitting just above the stage.
+        // The slide sits at 46% of the stage, so the pizza must stay inside that box.
         const gap = 10;
         const byStage = Math.floor(stage.clientHeight * 0.92 - gap * 2);
         const fitted = Math.min(
@@ -402,9 +401,6 @@ export function Carousel({ category, onActive }: CarouselProps) {
             {product.credit}
           </p>
         ) : null}
-        {category.id === "pizze" ? (
-          <CrustDips className="mt-3" label={t.crustDips} names={t.dips} currency={t.currency} />
-        ) : null}
       </div>
 
       <div
@@ -489,6 +485,10 @@ export function Carousel({ category, onActive }: CarouselProps) {
             </>
           )}
         </p>
+
+        {category.id === "pizze" ? (
+          <CrustDips className="mt-4" label={t.crustDips} names={t.dips} currency={t.currency} />
+        ) : null}
 
         <div data-reveal className="mt-5 flex items-center gap-4 md:mt-7">
           <p className="text-sm tracking-[0.22em] text-white/80 tabular-nums" aria-live="polite">
