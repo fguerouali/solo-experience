@@ -315,7 +315,16 @@ const en: Record<string, ProductText> = {
     alt: "Dolce Chocolat by Patchi",
     description: "Patchi chocolate, almond, pistachio, hazelnut, mixed",
   },
-  gelato: { description: "Real pistachio, no added flavouring.", alt: "Pistachio gelato" },
+  gelato: {
+    credit: "House-made",
+    description: "Real pistachio, 0 artificial flavouring, very lightly sweetened",
+    alt: "House-made pistachio gelato",
+  },
+  "gelato-vaniglia": {
+    credit: "House-made",
+    description: "Real Madagascar vanilla pod, 0 artificial flavouring, very lightly sweetened",
+    alt: "House-made vanilla gelato",
+  },
   affogato: {
     description: "House vanilla ice cream with real Madagascar pods, espresso",
     alt: "Affogato",
@@ -413,7 +422,16 @@ const es: Record<string, ProductText> = {
     alt: "Dolce Chocolat de Patchi",
     description: "Chocolate Patchi, almendra, pistacho, avellana, mezcla",
   },
-  gelato: { description: "Pistacho auténtico, sin aroma añadido.", alt: "Helado de pistacho" },
+  gelato: {
+    credit: "Casero",
+    description: "Pistacho auténtico, 0 aroma artificial, muy poco azúcar",
+    alt: "Helado de pistacho casero",
+  },
+  "gelato-vaniglia": {
+    credit: "Casero",
+    description: "Auténtica vaina de vainilla de Madagascar, 0 aroma artificial, muy poco azúcar",
+    alt: "Helado de vainilla casero",
+  },
   affogato: {
     description: "Helado de vainilla casero con vainas de Madagascar de verdad, espresso",
     alt: "Affogato",
@@ -511,7 +529,16 @@ const it: Record<string, ProductText> = {
     alt: "Dolce Chocolat di Patchi",
     description: "Cioccolato Patchi, mandorla, pistacchio, nocciola, misto",
   },
-  gelato: { description: "Pistacchio vero, nessun aroma aggiunto.", alt: "Gelato al pistacchio" },
+  gelato: {
+    credit: "Fatto in casa",
+    description: "Pistacchio vero, 0 aroma artificiale, pochissimo zucchero",
+    alt: "Gelato al pistacchio fatto in casa",
+  },
+  "gelato-vaniglia": {
+    credit: "Fatto in casa",
+    description: "Vera bacca di vaniglia del Madagascar, 0 aroma artificiale, pochissimo zucchero",
+    alt: "Gelato alla vaniglia fatto in casa",
+  },
   affogato: {
     description: "Gelato alla vaniglia della casa con vere bacche di Madagascar, espresso",
     alt: "Affogato",
@@ -602,7 +629,16 @@ const ar: Record<string, ProductText> = {
     alt: "دولتشي شوكولا من باتشي",
     description: "شوكولا باتشي، لوز، فستق، بندق، مزيج",
   },
-  gelato: { description: "فستق حقيقي، دون أي نكهة مضافة.", alt: "جيلاتو بالفستق" },
+  gelato: {
+    credit: "منزلي",
+    description: "فستق حقيقي، 0 نكهة اصطناعية، سكر خفيف جداً",
+    alt: "جيلاتو بالفستق منزلي",
+  },
+  "gelato-vaniglia": {
+    credit: "منزلي",
+    description: "قرن فانيلا مدغشقر الحقيقي، 0 نكهة اصطناعية، سكر خفيف جداً",
+    alt: "جيلاتو بالفانيلا منزلي",
+  },
   affogato: {
     description: "مثلجات فانيلا منزلية بحبوب مدغشقر الحقيقية، إسبريسو",
     alt: "أفوغاتو",
