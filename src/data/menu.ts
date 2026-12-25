@@ -306,6 +306,12 @@ export function findCategory(id: string): Category | undefined {
   return categories.find((category) => category.id === id);
 }
 
+export const crustDips = [
+  { id: "truffe", price: 10 },
+  { id: "pesto", price: 7 },
+  { id: "ricotta", price: 7 },
+] as const;
+
 export function ingredientChips(description: string): string[] {
   if (!description) return [];
   return description
