@@ -2,6 +2,7 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react
 import gsap from "gsap";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import {
+  crustDips,
   ingredientChips,
   type Category,
   type MotionKind,
@@ -26,6 +27,37 @@ type Pose = {
 
 function pad(value: number) {
   return String(value).padStart(2, "0");
+}
+
+function CrustDips({
+  label,
+  names,
+  currency,
+  className = "",
+}: {
+  label: string;
+  names: { truffe: string; pesto: string; ricotta: string };
+  currency: string;
+  className?: string;
+}) {
+  return (
+    <div data-reveal className={className}>
+      <p className="text-[11px] tracking-[0.22em] text-white/70 uppercase">{label}</p>
+      <ul className="mt-2 flex flex-wrap gap-1.5" aria-label={label}>
+        {crustDips.map((dip) => (
+          <li
+            key={dip.id}
+            className="rounded-full border border-white/30 bg-white/[0.06] px-2 py-1 text-[11px] text-white"
+          >
+            {names[dip.id]}
+            <span className="ms-1.5 tabular-nums text-white/80">
+              {dip.price} {currency}
+            </span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
 }
 
 function wrapDistance(index: number, current: number, count: number) {
@@ -88,16 +120,42 @@ export function Carousel({ category, onActive }: CarouselProps) {
     if (product) onActive?.(product.id);
   }, [onActive, product]);
   const longName = (product?.name.length ?? 0) > 18;
+  const [shortPhone, setShortPhone] = useState(
+    () => typeof window !== "undefined" && window.matchMedia("(max-width: 899px) and (max-height: 719px)").matches,
+  );
 
   useEffect(() => {
     reducedRef.current = reduced;
   }, [reduced]);
+
+  useEffect(() => {
+    const query = window.matchMedia("(max-width: 899px) and (max-height: 719px)");
+    const sync = () => setShortPhone(query.matches);
+    sync();
+    query.addEventListener("change", sync);
+    return () => query.removeEventListener("change", sync);
+  }, []);
 
   const layout = useCallback(
     (animate: boolean) => {
       const stage = stageRef.current;
       if (!stage) return;
       const mobile = window.innerWidth < 900;
+      if (mobile && category.motion === "pizza" && !shortPhone) {
+        // The slide sits at 46% of the stage, so the pizza must stay inside that box
+        // and clear the crust-dip row sitting just above the stage.
+        const gap = 10;
+        const byStage = Math.floor(stage.clientHeight * 0.92 - gap * 2);
+        const fitted = Math.min(
+          window.innerWidth * 0.84,
+          window.innerHeight * 0.42,
+          440,
+          Math.max(140, byStage),
+        );
+        stage.style.setProperty("--pizza-size", `${Math.round(fitted)}px`);
+      } else {
+        stage.style.removeProperty("--pizza-size");
+      }
       const active = slidesRef.current[indexRef.current];
       const activeWidth = active?.getBoundingClientRect().width || stage.clientWidth * 0.46;
       const gap = category.motion === "dessert" ? (mobile ? 0.98 : 1.02) : mobile ? 0.58 : 0.46;
@@ -128,7 +186,7 @@ export function Carousel({ category, onActive }: CarouselProps) {
         element.style.pointerEvents = Math.abs(shift) < 1.25 ? "auto" : "none";
       });
     },
-    [category.motion, count],
+    [category.motion, count, shortPhone],
   );
 
   useEffect(() => {
@@ -157,7 +215,13 @@ export function Carousel({ category, onActive }: CarouselProps) {
   useEffect(() => {
     const onResize = () => layoutRef.current(false);
     window.addEventListener("resize", onResize);
-    return () => window.removeEventListener("resize", onResize);
+    const stage = stageRef.current;
+    const observer = stage ? new ResizeObserver(() => layoutRef.current(false)) : null;
+    if (stage && observer) observer.observe(stage);
+    return () => {
+      window.removeEventListener("resize", onResize);
+      observer?.disconnect();
+    };
   }, []);
 
   useEffect(() => {
@@ -293,7 +357,7 @@ export function Carousel({ category, onActive }: CarouselProps) {
       id="carte"
       aria-roledescription="carrousel"
       aria-label={category.label}
-      className="layout"
+      className={`layout${category.id === "pizze" ? " is-pizze" : ""}`}
       onWheel={onWheel}
     >
       <div
@@ -340,6 +404,9 @@ export function Carousel({ category, onActive }: CarouselProps) {
           <p data-reveal className="mt-3 text-sm text-white/55">
             {product.credit}
           </p>
+        ) : null}
+        {category.id === "pizze" && !shortPhone ? (
+          <CrustDips className="mt-3" label={t.crustDips} names={t.dips} currency={t.currency} />
         ) : null}
       </div>
 
@@ -396,6 +463,12 @@ export function Carousel({ category, onActive }: CarouselProps) {
         <p data-reveal className="sr-only">
           {product.description || product.alt}
         </p>
+
+        {category.id === "pizze" && shortPhone ? (
+          <div className="mb-3">
+            <CrustDips label={t.crustDips} names={t.dips} currency={t.currency} />
+          </div>
+        ) : null}
 
         {chips.length > 0 ? (
           <ul data-reveal className="flex flex-wrap gap-2">
@@ -456,7 +529,7 @@ export function Carousel({ category, onActive }: CarouselProps) {
           {count > 1 ? t.drag : t.onlyOne}
         </p>
 
-        {category.note ? (
+        {category.note && category.id !== "pizze" ? (
           <p className="mt-6 max-w-xs text-[12px] leading-relaxed text-white/40">{category.note}</p>
         ) : null}
       </div>

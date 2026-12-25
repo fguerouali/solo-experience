@@ -37,6 +37,8 @@ export type Copy = {
   hoursSeason: string;
   days: { mon: string; tueThu: string; fri: string; sat: string; sun: string };
   notes: { pizze: string; panuozzo: string };
+  crustDips: string;
+  dips: { truffe: string; pesto: string; ricotta: string };
   langLabel: string;
 };
 
@@ -74,6 +76,8 @@ export const copy: Record<Lang, Copy> = {
       pizze: "Dips pour les croûtes — crème de truffe noire 10 MAD · pesto alla genovese 7 MAD · crème ricotta 7 MAD.",
       panuozzo: "Servi avec chips. Menu midi : chips et boisson au choix, 89 MAD.",
     },
+    crustDips: "Pour les croûtes",
+    dips: { truffe: "Truffe noire", pesto: "Pesto", ricotta: "Ricotta" },
     langLabel: "Langue",
   },
   en: {
@@ -109,6 +113,8 @@ export const copy: Record<Lang, Copy> = {
       pizze: "Crust dips — black truffle cream 10 MAD · pesto alla genovese 7 MAD · ricotta cream 7 MAD.",
       panuozzo: "Served with chips. Lunch menu: chips and a drink of your choice, 89 MAD.",
     },
+    crustDips: "For the crusts",
+    dips: { truffe: "Black truffle", pesto: "Pesto", ricotta: "Ricotta" },
     langLabel: "Language",
   },
   es: {
@@ -144,6 +150,8 @@ export const copy: Record<Lang, Copy> = {
       pizze: "Salsas para el borde — crema de trufa negra 10 MAD · pesto alla genovese 7 MAD · crema de ricotta 7 MAD.",
       panuozzo: "Servido con chips. Menú del mediodía: chips y bebida a elegir, 89 MAD.",
     },
+    crustDips: "Para el borde",
+    dips: { truffe: "Trufa negra", pesto: "Pesto", ricotta: "Ricotta" },
     langLabel: "Idioma",
   },
   it: {
@@ -179,6 +187,8 @@ export const copy: Record<Lang, Copy> = {
       pizze: "Salse per il cornicione — crema di tartufo nero 10 MAD · pesto alla genovese 7 MAD · crema di ricotta 7 MAD.",
       panuozzo: "Servito con chips. Menu di mezzogiorno: chips e bevanda a scelta, 89 MAD.",
     },
+    crustDips: "Per il cornicione",
+    dips: { truffe: "Tartufo nero", pesto: "Pesto", ricotta: "Ricotta" },
     langLabel: "Lingua",
   },
   ar: {
@@ -214,6 +224,8 @@ export const copy: Record<Lang, Copy> = {
       pizze: "صلصات للحواف — كريمة الكمأة السوداء 10 MAD · بيستو ألا جينوفيزي 7 MAD · كريمة الريكوتا 7 MAD.",
       panuozzo: "يُقدَّم مع الشيبس. قائمة الغداء: شيبس ومشروب حسب الاختيار، 89 MAD.",
     },
+    crustDips: "للأطراف",
+    dips: { truffe: "كمأة سوداء", pesto: "بيستو", ricotta: "ريكوتا" },
     langLabel: "اللغة",
   },
 };
