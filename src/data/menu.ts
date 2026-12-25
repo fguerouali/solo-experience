@@ -265,7 +265,7 @@ export const categories: Category[] = [
         credit: "Fait maison",
         description: "Véritable gousse de vanille de Madagascar, 0 arôme artificiel, très léger sucre",
         price: 70,
-        image: img("gelato-vaniglia"),
+        image: `${img("gelato-vaniglia")}?v=2`,
         alt: "Gelato alla vaniglia fait maison",
       },
       {
