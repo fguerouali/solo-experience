@@ -47,6 +47,9 @@ export function Header({ category, onChange }: HeaderProps) {
   if (lang === "fr") {
     for (const item of live) labels[item.id] = item.label;
   }
+  const fresh = new Set<string>(
+    live.filter((category) => category.products.some((product) => product.isNew)).map((category) => category.id),
+  );
 
   return (
     <header className="fixed inset-x-0 top-0 z-40 h-20 bg-solo/80 backdrop-blur-md md:h-24">
@@ -87,6 +90,11 @@ export function Header({ category, onChange }: HeaderProps) {
                   }}
                 >
                   {labels[item.id]}
+                  {fresh.has(item.id) ? (
+                    <span className="ms-1.5 self-start pt-0.5 text-[9px] leading-none tracking-[0.14em] text-white/70">
+                      {t.navNew}
+                    </span>
+                  ) : null}
                   <span
                     className={`absolute -bottom-0.5 start-0 h-px bg-white transition-all duration-500 ${
                       active ? "w-full" : "w-0"
