@@ -52,6 +52,7 @@ export const copy: Record<Lang, Copy> = {
       antipasti: "Antipasti",
       dolci: "Dolci",
       bevande: "Bevande",
+      epicerie: "Épicerie",
     },
     contact: "Contact",
     navLabel: "Catégories",
@@ -91,6 +92,7 @@ export const copy: Record<Lang, Copy> = {
       antipasti: "Starters",
       dolci: "Desserts",
       bevande: "Drinks",
+      epicerie: "Grocery",
     },
     contact: "Contact",
     navLabel: "Categories",
@@ -130,6 +132,7 @@ export const copy: Record<Lang, Copy> = {
       antipasti: "Entrantes",
       dolci: "Postres",
       bevande: "Bebidas",
+      epicerie: "Despensa",
     },
     contact: "Contacto",
     navLabel: "Categorías",
@@ -169,6 +172,7 @@ export const copy: Record<Lang, Copy> = {
       antipasti: "Antipasti",
       dolci: "Dolci",
       bevande: "Bevande",
+      epicerie: "Dispensa",
     },
     contact: "Contatto",
     navLabel: "Categorie",
@@ -208,6 +212,7 @@ export const copy: Record<Lang, Copy> = {
       antipasti: "المقبلات",
       dolci: "الحلويات",
       bevande: "المشروبات",
+      epicerie: "البقالة",
     },
     contact: "التواصل",
     navLabel: "الأقسام",
@@ -357,6 +362,14 @@ const en: Record<string, ProductText> = {
     alt: "Affogato",
   },
   boissons: { name: "Soda, water, coffee", alt: "Soda, water and coffee" },
+  "mozzarella-cerise": {
+    description: "150 g drained weight",
+    alt: "Solo cherry mozzarella",
+  },
+  stracciatella: {
+    description: "Plain, 250 g",
+    alt: "Solo stracciatella",
+  },
 };
 
 const es: Record<string, ProductText> = {
@@ -467,6 +480,14 @@ const es: Record<string, ProductText> = {
     alt: "Affogato",
   },
   boissons: { name: "Refresco, agua, café", alt: "Refresco, agua y café" },
+  "mozzarella-cerise": {
+    description: "150 g de peso escurrido",
+    alt: "Mozzarella cereza Solo",
+  },
+  stracciatella: {
+    description: "Natural, 250 g",
+    alt: "Stracciatella Solo",
+  },
 };
 
 const it: Record<string, ProductText> = {
@@ -577,6 +598,14 @@ const it: Record<string, ProductText> = {
     alt: "Affogato",
   },
   boissons: { name: "Bibita, acqua, caffè", alt: "Bibita, acqua e caffè" },
+  "mozzarella-cerise": {
+    description: "150 g di peso sgocciolato",
+    alt: "Mozzarella ciliegina Solo",
+  },
+  stracciatella: {
+    description: "Naturale, 250 g",
+    alt: "Stracciatella Solo",
+  },
 };
 
 const ar: Record<string, ProductText> = {
@@ -682,6 +711,16 @@ const ar: Record<string, ProductText> = {
     alt: "أفوغاتو",
   },
   boissons: { name: "مشروب غازي، ماء، قهوة", alt: "مشروب غازي وماء وقهوة" },
+  "mozzarella-cerise": {
+    name: "موزاريلا كرزية",
+    description: "150 غ وزن مصفّى",
+    alt: "موزاريلا كرزية من سولو",
+  },
+  stracciatella: {
+    name: "ستراتشاتيلا",
+    description: "طبيعية، 250 غ",
+    alt: "ستراتشاتيلا من سولو",
+  },
 };
 
 export const productCopy: Record<Exclude<Lang, "fr">, Record<string, ProductText>> = {

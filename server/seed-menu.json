@@ -247,5 +247,28 @@
         "alt": "Soda, eau et café"
       }
     ]
+  },
+  {
+    "id": "epicerie",
+    "label": "Épicerie",
+    "motion": "plate",
+    "products": [
+      {
+        "id": "mozzarella-cerise",
+        "name": "Mozzarella cerise",
+        "description": "150 g net égoutté",
+        "price": 29,
+        "image": "/media/mozzarella-cerise.webp",
+        "alt": "Mozzarella cerise Solo"
+      },
+      {
+        "id": "stracciatella",
+        "name": "Stracciatella",
+        "description": "Nature, 250 g",
+        "price": 45,
+        "image": "/media/stracciatella.webp",
+        "alt": "Stracciatella Solo"
+      }
+    ]
   }
 ]

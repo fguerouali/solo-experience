@@ -24,6 +24,7 @@ export type CategoryId =
   | "antipasti"
   | "dolci"
   | "bevande"
+  | "epicerie"
   | "contact";
 
 export type Category = {
@@ -302,6 +303,29 @@ export const categories: Category[] = [
         priceLabel: "25-35 dhs",
         image: img("boissons"),
         alt: "Soda, eau et café",
+      },
+    ],
+  },
+  {
+    id: "epicerie",
+    label: "Épicerie",
+    motion: "plate",
+    products: [
+      {
+        id: "mozzarella-cerise",
+        name: "Mozzarella cerise",
+        description: "150 g net égoutté",
+        price: 29,
+        image: img("mozzarella-cerise"),
+        alt: "Mozzarella cerise Solo",
+      },
+      {
+        id: "stracciatella",
+        name: "Stracciatella",
+        description: "Nature, 250 g",
+        price: 45,
+        image: img("stracciatella"),
+        alt: "Stracciatella Solo",
       },
     ],
   },
