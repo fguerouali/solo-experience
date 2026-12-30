@@ -4,7 +4,7 @@ import { join } from "node:path";
 import { DatabaseSync } from "node:sqlite";
 import { createHmac, randomBytes, scryptSync, timingSafeEqual } from "node:crypto";
 
-const CATEGORIES = ["pizze", "panuozzo", "antipasti", "dolci", "bevande", "contact"];
+const CATEGORIES = ["pizze", "panuozzo", "antipasti", "dolci", "bevande", "epicerie", "contact"];
 
 export function dataDir() {
   return process.env.DATA_DIR || join(process.cwd(), "data");
@@ -104,6 +104,7 @@ export function openDatabase() {
   db.prepare("UPDATE products SET image = ? WHERE id = 'lombardia' AND image LIKE '/media/lombardia.webp%'").run("/media/lombardia.webp?v=2");
   syncGelati(db);
   syncVitello(db);
+  syncEpicerie(db);
   const password = process.env.ADMIN_PASSWORD;
   if (password) setPassword(db, password);
   return db;
@@ -185,6 +186,35 @@ function orderAntipasti(db) {
   const order = ["piccolini", "lombardia", "vitello-tonnato"];
   const update = db.prepare("UPDATE products SET sort = ? WHERE id = ?");
   order.forEach((id, index) => update.run(index, id));
+}
+
+function syncEpicerie(db) {
+  if (!db.prepare("SELECT id FROM categories WHERE id = 'epicerie'").get()) {
+    const bevande = db.prepare("SELECT sort FROM categories WHERE id = 'bevande'").get();
+    const sort = bevande
+      ? bevande.sort + 1
+      : db.prepare("SELECT COALESCE(MAX(sort), -1) + 1 AS n FROM categories").get().n;
+    db.prepare("UPDATE categories SET sort = sort + 1 WHERE sort >= ?").run(sort);
+    db.prepare("INSERT INTO categories (id, label, motion, note, sort) VALUES (?, ?, ?, NULL, ?)").run(
+      "epicerie",
+      "Épicerie",
+      "plate",
+      sort,
+    );
+  }
+  const products = [
+    ["mozzarella-cerise", "Mozzarella cerise", "150 g net égoutté", 29, "/media/mozzarella-cerise.webp", "Mozzarella cerise Solo"],
+    ["stracciatella", "Stracciatella", "Nature, 250 g", 45, "/media/stracciatella.webp", "Stracciatella Solo"],
+  ];
+  for (const [id, name, description, price, image, alt] of products) {
+    if (db.prepare("SELECT 1 FROM products WHERE id = ?").get(id)) continue;
+    const sort = db.prepare("SELECT COALESCE(MAX(sort), -1) + 1 AS n FROM products WHERE category_id = 'epicerie'").get().n;
+    db.prepare(
+      `INSERT INTO products
+        (id, category_id, name, description, price, price_label, image, alt, credit, spicy, best_seller, sold_out, is_new, frame, visible, sort)
+       VALUES (?, 'epicerie', ?, ?, ?, NULL, ?, ?, NULL, 0, 0, 0, 0, NULL, 1, ?)`,
+    ).run(id, name, description, price, image, alt, sort);
+  }
 }
 
 function seed(db) {

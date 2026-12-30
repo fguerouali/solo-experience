@@ -7,6 +7,7 @@ const TABS: Record<string, string> = {
   antipasti: "Antipasti",
   dolci: "Dolci",
   bevande: "Bevande",
+  epicerie: "Épicerie",
   contact: "Contact",
 };
 
