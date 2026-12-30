@@ -155,15 +155,16 @@ function syncVitello(db) {
     if (String(existing.image || "").startsWith("/media/vitello-tonnato.webp")) {
       db.prepare("UPDATE products SET image = ? WHERE id = 'vitello-tonnato'").run("/media/vitello-tonnato.webp?v=2");
     }
+    orderAntipasti(db);
     return;
   }
   const category = db.prepare("SELECT id FROM categories WHERE id = 'antipasti'").get();
   if (!category) return;
-  db.prepare("UPDATE products SET sort = sort + 1 WHERE category_id = 'antipasti'").run();
+  const sort = db.prepare("SELECT COALESCE(MAX(sort), -1) + 1 AS n FROM products WHERE category_id = 'antipasti'").get().n;
   db.prepare(
     `INSERT INTO products
       (id, category_id, name, description, price, price_label, image, alt, credit, spicy, best_seller, sold_out, is_new, frame, visible, sort)
-     VALUES (?, ?, ?, ?, ?, NULL, ?, ?, NULL, 0, 0, 0, 1, NULL, 1, 0)`,
+     VALUES (?, ?, ?, ?, ?, NULL, ?, ?, NULL, 0, 0, 0, 1, NULL, 1, ?)`,
   ).run(
     "vitello-tonnato",
     "antipasti",
@@ -172,7 +173,18 @@ function syncVitello(db) {
     90,
     "/media/vitello-tonnato.webp?v=2",
     "Vitello tonnato Papá",
+    sort,
   );
+  orderAntipasti(db);
+}
+
+function orderAntipasti(db) {
+  const rows = db.prepare("SELECT id FROM products WHERE category_id = 'antipasti' ORDER BY sort, name").all();
+  const ids = rows.map((row) => row.id);
+  if (ids.join(",") !== "vitello-tonnato,piccolini,lombardia") return;
+  const order = ["piccolini", "lombardia", "vitello-tonnato"];
+  const update = db.prepare("UPDATE products SET sort = ? WHERE id = ?");
+  order.forEach((id, index) => update.run(index, id));
 }
 
 function seed(db) {
