@@ -207,15 +207,6 @@ export const categories: Category[] = [
     motion: "plate",
     products: [
       {
-        id: "vitello-tonnato",
-        name: "Vitello tonnato Papá",
-        description: "Crème tonnato, jambon de bœuf, figues confites, ricotta, câpres, basilic",
-        price: 90,
-        image: img("vitello-tonnato"),
-        alt: "Vitello tonnato Papá",
-        isNew: true,
-      },
-      {
         id: "piccolini",
         name: "Piccolini",
         description:
@@ -230,8 +221,17 @@ export const categories: Category[] = [
         description:
           "Bresaola, roquette, stracciatella di burrata, noisette concassees, olives taggiashe, Parmigiano Reggiano",
         price: 85,
-        image: img("lombardia"),
+        image: `${img("lombardia")}?v=2`,
         alt: "Lombardia",
+      },
+      {
+        id: "vitello-tonnato",
+        name: "Vitello tonnato Papá",
+        description: "Crème tonnato aux anchois, jambon de bœuf, figues confites, ricotta, câpres, basilic",
+        price: 90,
+        image: `${img("vitello-tonnato")}?v=2`,
+        alt: "Vitello tonnato Papá",
+        isNew: true,
       },
     ],
   },

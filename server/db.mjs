@@ -101,6 +101,7 @@ export function openDatabase() {
   db.prepare("UPDATE products SET image = ? WHERE id = 'margherita' AND image LIKE '/media/margherita.webp%'").run("/media/margherita.webp?v=7");
   db.prepare("UPDATE products SET image = ? WHERE id = 'puttanesca' AND image LIKE '/media/puttanesca.webp%'").run("/media/puttanesca.webp?v=6");
   db.prepare("UPDATE products SET image = ? WHERE id = 'diavola' AND image LIKE '/media/diavola.webp%'").run("/media/diavola.webp?v=6");
+  db.prepare("UPDATE products SET image = ? WHERE id = 'lombardia' AND image LIKE '/media/lombardia.webp%'").run("/media/lombardia.webp?v=2");
   syncGelati(db);
   syncVitello(db);
   const password = process.env.ADMIN_PASSWORD;
@@ -144,23 +145,46 @@ function syncGelati(db) {
 }
 
 function syncVitello(db) {
-  if (db.prepare("SELECT 1 FROM products WHERE id = 'vitello-tonnato'").get()) return;
+  const existing = db.prepare("SELECT description, image FROM products WHERE id = 'vitello-tonnato'").get();
+  if (existing) {
+    if (existing.description === "Crème tonnato, jambon de bœuf, figues confites, ricotta, câpres, basilic") {
+      db.prepare("UPDATE products SET description = ? WHERE id = 'vitello-tonnato'").run(
+        "Crème tonnato aux anchois, jambon de bœuf, figues confites, ricotta, câpres, basilic",
+      );
+    }
+    if (String(existing.image || "").startsWith("/media/vitello-tonnato.webp")) {
+      db.prepare("UPDATE products SET image = ? WHERE id = 'vitello-tonnato'").run("/media/vitello-tonnato.webp?v=2");
+    }
+    orderAntipasti(db);
+    return;
+  }
   const category = db.prepare("SELECT id FROM categories WHERE id = 'antipasti'").get();
   if (!category) return;
-  db.prepare("UPDATE products SET sort = sort + 1 WHERE category_id = 'antipasti'").run();
+  const sort = db.prepare("SELECT COALESCE(MAX(sort), -1) + 1 AS n FROM products WHERE category_id = 'antipasti'").get().n;
   db.prepare(
     `INSERT INTO products
       (id, category_id, name, description, price, price_label, image, alt, credit, spicy, best_seller, sold_out, is_new, frame, visible, sort)
-     VALUES (?, ?, ?, ?, ?, NULL, ?, ?, NULL, 0, 0, 0, 1, NULL, 1, 0)`,
+     VALUES (?, ?, ?, ?, ?, NULL, ?, ?, NULL, 0, 0, 0, 1, NULL, 1, ?)`,
   ).run(
     "vitello-tonnato",
     "antipasti",
     "Vitello tonnato Papá",
-    "Crème tonnato, jambon de bœuf, figues confites, ricotta, câpres, basilic",
+    "Crème tonnato aux anchois, jambon de bœuf, figues confites, ricotta, câpres, basilic",
     90,
-    "/media/vitello-tonnato.webp",
+    "/media/vitello-tonnato.webp?v=2",
     "Vitello tonnato Papá",
+    sort,
   );
+  orderAntipasti(db);
+}
+
+function orderAntipasti(db) {
+  const rows = db.prepare("SELECT id FROM products WHERE category_id = 'antipasti' ORDER BY sort, name").all();
+  const ids = rows.map((row) => row.id);
+  if (ids.join(",") !== "vitello-tonnato,piccolini,lombardia") return;
+  const order = ["piccolini", "lombardia", "vitello-tonnato"];
+  const update = db.prepare("UPDATE products SET sort = ? WHERE id = ?");
+  order.forEach((id, index) => update.run(index, id));
 }
 
 function seed(db) {

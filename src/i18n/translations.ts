@@ -324,7 +324,7 @@ const en: Record<string, ProductText> = {
       "Whole tuna, ricotta, confit cherry tomatoes, fresh rocket, capers, lemon zest, confit onions",
   },
   "vitello-tonnato": {
-    description: "Tonnato cream, beef ham, candied figs, ricotta, capers, basil",
+    description: "Tonnato cream with anchovies, beef ham, candied figs, ricotta, capers, basil",
   },
   piccolini: {
     description: "Cherry tomatoes, stracciatella di burrata, pesto alla genovese, Parmigiano Reggiano, olive oil",
@@ -434,7 +434,7 @@ const es: Record<string, ProductText> = {
       "Atún entero, ricotta, tomates cherry confitados, rúcula, alcaparras, ralladura de limón, cebollas confitadas",
   },
   "vitello-tonnato": {
-    description: "Crema tonnato, jamón de ternera, higos confitados, ricotta, alcaparras, albahaca",
+    description: "Crema tonnato con anchoas, jamón de ternera, higos confitados, ricotta, alcaparras, albahaca",
   },
   piccolini: {
     description: "Tomate cherry, stracciatella di burrata, pesto alla genovese, Parmigiano Reggiano, aceite de oliva",
@@ -544,7 +544,7 @@ const it: Record<string, ProductText> = {
       "Tonno intero, ricotta, pomodorini confit, rucola, capperi, scorza di limone, cipolle confit",
   },
   "vitello-tonnato": {
-    description: "Crema tonnata, prosciutto di manzo, fichi canditi, ricotta, capperi, basilico",
+    description: "Crema tonnata con acciughe, prosciutto di manzo, fichi canditi, ricotta, capperi, basilico",
   },
   piccolini: {
     description: "Pomodorini, stracciatella di burrata, pesto alla genovese, Parmigiano Reggiano, olio d'oliva",
@@ -649,7 +649,7 @@ const ar: Record<string, ProductText> = {
   "vitello-tonnato": {
     name: "فيتيلو تونّاتو بابا",
     alt: "فيتيلو تونّاتو بابا",
-    description: "كريمة التونّاتو، لحم بقر، تين محلى، ريكوتا، قبار، ريحان",
+    description: "كريمة التونّاتو بالأنشوجة، لحم بقر، تين محلى، ريكوتا، قبار، ريحان",
   },
   piccolini: {
     description: "طماطم كرزية، ستراتشاتيلا دي بوراتا، بيستو ألا جينوفيزي، بارميزان ريجيانو، زيت زيتون",
