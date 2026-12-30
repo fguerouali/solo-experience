@@ -155,9 +155,9 @@
       {
         "id": "vitello-tonnato",
         "name": "Vitello tonnato Papá",
-        "description": "Crème tonnato, jambon de bœuf, figues confites, ricotta, câpres, basilic",
+        "description": "Crème tonnato aux anchois, jambon de bœuf, figues confites, ricotta, câpres, basilic",
         "price": 90,
-        "image": "/media/vitello-tonnato.webp",
+        "image": "/media/vitello-tonnato.webp?v=2",
         "alt": "Vitello tonnato Papá",
         "isNew": true
       },
@@ -174,7 +174,7 @@
         "name": "Lombardia",
         "description": "Bresaola, roquette, stracciatella di burrata, noisette concassees, olives taggiashe, Parmigiano Reggiano",
         "price": 85,
-        "image": "/media/lombardia.webp",
+        "image": "/media/lombardia.webp?v=2",
         "alt": "Lombardia"
       }
     ]
