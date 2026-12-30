@@ -13,6 +13,7 @@ export type Product = {
   frame?: "hero";
   bestSeller?: boolean;
   soldOut?: boolean;
+  isNew?: boolean;
   visible?: boolean;
   i18n?: Partial<Record<"en" | "es" | "it" | "ar", { name: string; description: string; alt: string }>>;
 };
@@ -205,6 +206,15 @@ export const categories: Category[] = [
     label: "Antipasti",
     motion: "plate",
     products: [
+      {
+        id: "vitello-tonnato",
+        name: "Vitello tonnato Papá",
+        description: "Crème tonnato, jambon de bœuf, figues confites, ricotta, câpres, basilic",
+        price: 90,
+        image: img("vitello-tonnato"),
+        alt: "Vitello tonnato Papá",
+        isNew: true,
+      },
       {
         id: "piccolini",
         name: "Piccolini",

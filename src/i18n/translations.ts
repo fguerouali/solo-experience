@@ -25,6 +25,8 @@ export type Copy = {
   spicy: string;
   bestSeller: string;
   soldOut: string;
+  isNew: string;
+  navNew: string;
   withChips: string;
   currency: string;
   addressLabel: string;
@@ -61,6 +63,8 @@ export const copy: Record<Lang, Copy> = {
     spicy: "piquant",
     bestSeller: "Best-seller",
     soldOut: "En rupture",
+    isNew: "Nouveau",
+    navNew: "new",
     withChips: "Avec chips",
     currency: "MAD",
     addressLabel: "Adresse",
@@ -98,6 +102,8 @@ export const copy: Record<Lang, Copy> = {
     spicy: "spicy",
     bestSeller: "Best seller",
     soldOut: "Sold out",
+    isNew: "New",
+    navNew: "new",
     withChips: "With chips",
     currency: "MAD",
     addressLabel: "Address",
@@ -135,6 +141,8 @@ export const copy: Record<Lang, Copy> = {
     spicy: "picante",
     bestSeller: "La más vendida",
     soldOut: "Agotada",
+    isNew: "Nuevo",
+    navNew: "nuevo",
     withChips: "Con chips",
     currency: "MAD",
     addressLabel: "Dirección",
@@ -172,6 +180,8 @@ export const copy: Record<Lang, Copy> = {
     spicy: "piccante",
     bestSeller: "La più venduta",
     soldOut: "Esaurita",
+    isNew: "Nuovo",
+    navNew: "nuovo",
     withChips: "Con chips",
     currency: "MAD",
     addressLabel: "Indirizzo",
@@ -209,6 +219,8 @@ export const copy: Record<Lang, Copy> = {
     spicy: "حار",
     bestSeller: "الأكثر مبيعاً",
     soldOut: "نفدت الكمية",
+    isNew: "جديد",
+    navNew: "جديد",
     withChips: "مع الشيبس",
     currency: "MAD",
     addressLabel: "العنوان",
@@ -310,6 +322,9 @@ const en: Record<string, ProductText> = {
     alt: "Tuna panuozzo",
     description:
       "Whole tuna, ricotta, confit cherry tomatoes, fresh rocket, capers, lemon zest, confit onions",
+  },
+  "vitello-tonnato": {
+    description: "Tonnato cream, beef ham, candied figs, ricotta, capers, basil",
   },
   piccolini: {
     description: "Cherry tomatoes, stracciatella di burrata, pesto alla genovese, Parmigiano Reggiano, olive oil",
@@ -418,6 +433,9 @@ const es: Record<string, ProductText> = {
     description:
       "Atún entero, ricotta, tomates cherry confitados, rúcula, alcaparras, ralladura de limón, cebollas confitadas",
   },
+  "vitello-tonnato": {
+    description: "Crema tonnato, jamón de ternera, higos confitados, ricotta, alcaparras, albahaca",
+  },
   piccolini: {
     description: "Tomate cherry, stracciatella di burrata, pesto alla genovese, Parmigiano Reggiano, aceite de oliva",
   },
@@ -525,6 +543,9 @@ const it: Record<string, ProductText> = {
     description:
       "Tonno intero, ricotta, pomodorini confit, rucola, capperi, scorza di limone, cipolle confit",
   },
+  "vitello-tonnato": {
+    description: "Crema tonnata, prosciutto di manzo, fichi canditi, ricotta, capperi, basilico",
+  },
   piccolini: {
     description: "Pomodorini, stracciatella di burrata, pesto alla genovese, Parmigiano Reggiano, olio d'oliva",
   },
@@ -624,6 +645,11 @@ const ar: Record<string, ProductText> = {
   "pan-tonno": {
     alt: "بانوتزو بالتونة",
     description: "تونة كاملة، ريكوتا، طماطم كرزية كونفي، جرجير، قبار، بشر الليمون، بصل كونفي",
+  },
+  "vitello-tonnato": {
+    name: "فيتيلو تونّاتو بابا",
+    alt: "فيتيلو تونّاتو بابا",
+    description: "كريمة التونّاتو، لحم بقر، تين محلى، ريكوتا، قبار، ريحان",
   },
   piccolini: {
     description: "طماطم كرزية، ستراتشاتيلا دي بوراتا، بيستو ألا جينوفيزي، بارميزان ريجيانو، زيت زيتون",
