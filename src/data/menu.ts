@@ -213,7 +213,7 @@ export const categories: Category[] = [
         description:
           "Tomate cerise, Stracciatella di burrata, pesto alla genovese, parmigiano reggiano, huile d'olive",
         price: 65,
-        image: `${img("piccolini")}?v=3`,
+        image: `${img("piccolini")}?v=4`,
         alt: "Piccolini",
       },
       {

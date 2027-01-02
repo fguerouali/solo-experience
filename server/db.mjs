@@ -102,7 +102,7 @@ export function openDatabase() {
   db.prepare("UPDATE products SET image = ? WHERE id = 'puttanesca' AND image LIKE '/media/puttanesca.webp%'").run("/media/puttanesca.webp?v=6");
   db.prepare("UPDATE products SET image = ? WHERE id = 'diavola' AND image LIKE '/media/diavola.webp%'").run("/media/diavola.webp?v=6");
   db.prepare("UPDATE products SET image = ? WHERE id = 'lombardia' AND image LIKE '/media/lombardia.webp%'").run("/media/lombardia.webp?v=2");
-  db.prepare("UPDATE products SET image = ? WHERE id = 'piccolini' AND image LIKE '/media/piccolini.webp%'").run("/media/piccolini.webp?v=3");
+  db.prepare("UPDATE products SET image = ? WHERE id = 'piccolini' AND image LIKE '/media/piccolini.webp%'").run("/media/piccolini.webp?v=4");
   syncGelati(db);
   syncVitello(db);
   syncEpicerie(db);
